@@ -1,6 +1,8 @@
-# Heartquest web
+# Crewquest web
 
-Site and invite links for the Heartquest iOS app (https://heartquest.ardasnturk.com). Vite + React 19 + Tailwind 4, Turkish and English.
+Site and invite links for the Crewquest iOS app (https://crewquest.ardasnturk.com; repo and bundle IDs keep the old
+`heartquest` name). The old host `heartquest.ardasnturk.com` is served by the separate `heartquest-redirect` site, which
+sends every path to the same path here and serves the same AASA. Vite + React 19 + Tailwind 4, Turkish and English.
 
 ```
 npm install
@@ -17,11 +19,11 @@ Pages: `/`, `/privacy/`, `/terms/`, `/support/`, `/join/<CODE>` (one HTML entry 
   "Yakında / Coming soon" state, the `apple-itunes-app` smart-banner meta is not emitted, and the invite page does not
   redirect to the App Store (it shows the code and a coming-soon note). Set the ID and rebuild to turn all of that on;
   `APP_STORE_URL` is derived from it.
-- `SITE_URL`, `SUPPORT_EMAIL`, `APP_SCHEME` (`heartquest`, used by "Open in app").
+- `SITE_URL`, `SUPPORT_EMAIL`, `APP_SCHEME` (`heartquest`, the app's unchanged URL scheme, used by "Open in app").
 
 ## Invite deep links
 
-Invite URL: `https://heartquest.ardasnturk.com/join/XXXX-XXX`. Lowercase and a missing hyphen are accepted and normalized.
+Invite URL: `https://crewquest.ardasnturk.com/join/XXXX-XXX` (the app also accepts the old host). Lowercase and a missing hyphen are accepted and normalized.
 
 - `public/.well-known/apple-app-site-association` (Universal Links, app ID `5JMD3VSD7N.com.ardasnturk.heartquest`,
   path `/join/*`) and `public/.nojekyll` (so GitHub Pages serves `.well-known`). With the app installed iOS opens the app
@@ -38,7 +40,7 @@ Invite URL: `https://heartquest.ardasnturk.com/join/XXXX-XXX`. Lowercase and a m
 ## Assets
 
 `scripts/make-assets.sh` renders `public/assets/icon.png` and `og.png` from `scripts/icon.svg` and `scripts/og.svg`
-(macOS `qlmanage` + `sips`).
+(macOS `qlmanage` + `sips`). The mark matches the app icon: a mint pin with a quest "!" and a gold flag on night.
 
 ## Deploy
 

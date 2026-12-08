@@ -18,7 +18,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <a href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <img src="/assets/icon.png" alt="" width={32} height={32} className="h-8 w-8" />
-          <span className="display text-2xl">Heartquest</span>
+          <span className="display text-2xl">Crewquest</span>
         </a>
         <nav className="hidden items-center gap-6 text-sm font-medium text-muted lg:flex">
           {links.map((link) => (

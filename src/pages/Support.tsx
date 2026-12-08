@@ -9,7 +9,7 @@ export function Support() {
       <p className="mt-6 text-lg text-white/85">{t.support.intro}</p>
       <div className="mission-card mt-8 p-6">
         <p className="text-sm text-muted">{t.support.emailLabel}</p>
-        <a href={`mailto:${SUPPORT_EMAIL}`} className="display mt-1 inline-block break-all text-3xl text-heart-light hover:underline">{SUPPORT_EMAIL}</a>
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="display mt-1 inline-block break-all text-3xl text-accent-light hover:underline">{SUPPORT_EMAIL}</a>
       </div>
       <h2 className="display mt-12 text-3xl">{t.support.faqTitle}</h2>
       <div className="mt-4 space-y-3">

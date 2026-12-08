@@ -13,7 +13,7 @@ export interface Dictionary {
   appStore: { small: string; large: string; soon: string; soonSmall: string };
   hero: { tag: string; sub: string; badge: string; mockTitle: string; mockPlace: string; mockFrom: string; mockDistance: string; stamp: string };
   how: { title: string; steps: { title: string; text: string }[] };
-  features: { title: string; items: { icon: "map" | "character" | "lock" | "heart" | "gift" | "widget"; title: string; text: string }[] };
+  features: { title: string; items: { icon: "map" | "character" | "lock" | "star" | "palette" | "gift"; title: string; text: string }[] };
   pro: { title: string; text: string; points: string[] };
   faq: { title: string; items: { q: string; a: string }[] };
   footer: { privacy: string; terms: string; support: string; rights: string };

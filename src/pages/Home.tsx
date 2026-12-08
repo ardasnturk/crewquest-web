@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import { AppStoreButton } from "../components/AppStoreButton";
-import { HeartGlyph, Icon } from "../components/Icon";
+import { Icon, QuestPinGlyph, StarGlyph } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
 import { useLanguage } from "../i18n";
 
-const HEARTS = [
+const POINTS = [
   { left: "8%", delay: "0s", dur: "7s", dx: "20px", size: "h-5 w-5" },
   { left: "24%", delay: "2.4s", dur: "8s", dx: "-24px", size: "h-4 w-4" },
   { left: "46%", delay: "1.1s", dur: "6.5s", dx: "16px", size: "h-6 w-6" },
@@ -23,14 +23,14 @@ function QuestMock() {
       <div className="absolute left-[72%] top-0 h-full w-2 rotate-12 bg-card/50" />
       {/* the destination pin */}
       <div className="absolute left-[64%] top-[22%]">
-        <span className="pin-pulse absolute -left-3 -top-3 h-6 w-6 border-2 border-heart" />
-        <HeartGlyph className="relative h-7 w-7 text-heart" />
+        <span className="pin-pulse absolute -left-3 -top-3 h-6 w-6 border-2 border-accent" />
+        <QuestPinGlyph className="relative h-8 w-8 text-accent" />
       </div>
       {/* you */}
       <div className="absolute left-[24%] top-[64%] flex h-7 w-7 items-center justify-center bg-mint text-xs font-black text-night">●</div>
-      {HEARTS.map((h, i) => (
-        <span key={i} className="float-heart" style={{ left: h.left, "--delay": h.delay, "--dur": h.dur, "--dx": h.dx } as CSSProperties}>
-          <HeartGlyph className={h.size} />
+      {POINTS.map((h, i) => (
+        <span key={i} className="float-point" style={{ left: h.left, "--delay": h.delay, "--dur": h.dur, "--dx": h.dx } as CSSProperties}>
+          <StarGlyph className={h.size} />
         </span>
       ))}
       {/* the mission card */}
@@ -40,7 +40,7 @@ function QuestMock() {
             <p className="text-xs font-semibold text-muted">{t.hero.mockFrom}</p>
             <p className="display text-3xl">{t.hero.mockTitle}</p>
           </div>
-          <span className="chip">+3 ♥</span>
+          <span className="chip gap-1 !bg-gold">+3 <StarGlyph className="h-3.5 w-3.5" /></span>
         </div>
         <p className="mt-2 text-sm text-muted">{t.hero.mockPlace} · {t.hero.mockDistance}</p>
       </div>
@@ -79,7 +79,7 @@ export function Home() {
             {t.how.steps.map((step, i) => (
               <Reveal key={step.title} delay={i * 120}>
                 <div className="mission-card h-full p-6">
-                  <span className="display text-6xl text-heart">{i + 1}</span>
+                  <span className="display text-6xl text-accent">{i + 1}</span>
                   <h3 className="display mt-2 text-3xl">{step.title}</h3>
                   <p className="mt-3 text-muted">{step.text}</p>
                 </div>
@@ -95,8 +95,8 @@ export function Home() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {t.features.items.map((item, i) => (
               <Reveal key={item.title} delay={(i % 3) * 100}>
-                <div className="h-full border border-block/25 bg-card/60 p-6 transition hover:border-heart">
-                  <Icon name={item.icon} className="h-7 w-7 text-heart" />
+                <div className="h-full border border-block/25 bg-card/60 p-6 transition hover:border-accent">
+                  <Icon name={item.icon} className="h-7 w-7 text-accent" />
                   <h3 className="display mt-4 text-2xl">{item.title}</h3>
                   <p className="mt-2 text-muted">{item.text}</p>
                 </div>

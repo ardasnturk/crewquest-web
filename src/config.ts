@@ -1,4 +1,4 @@
-export const SITE_URL = "https://heartquest.ardasnturk.com";
+export const SITE_URL = "https://crewquest.ardasnturk.com";
 export const SUPPORT_EMAIL = "support@ardasnturk.com";
 
 /**

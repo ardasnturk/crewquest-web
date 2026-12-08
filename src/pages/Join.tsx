@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AppStoreButton } from "../components/AppStoreButton";
-import { HeartGlyph, Icon } from "../components/Icon";
+import { Icon, StarGlyph } from "../components/Icon";
 import { APP_SCHEME, APP_STORE_URL, SITE_URL } from "../config";
 import { useLanguage } from "../i18n";
 import { codeFromLocation, isIOS, normalizeCode } from "../lib/invite";
@@ -99,8 +99,8 @@ export function Join() {
       <p className="text-center text-muted">{t.join.lead}</p>
       <div className="mission-card pop-in relative mt-4 overflow-hidden p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <p className="display text-2xl text-heart-light">{t.join.kicker}</p>
-          <span className="chip gap-1">+1 <HeartGlyph className="h-3.5 w-3.5" /></span>
+          <p className="display text-2xl text-accent-light">{t.join.kicker}</p>
+          <span className="chip gap-1 !bg-gold">+1 <StarGlyph className="h-3.5 w-3.5" /></span>
         </div>
         <h1 className="display mt-2 text-5xl">{t.join.heading}</h1>
         <p className="mt-6 text-sm text-muted">{t.join.code}</p>

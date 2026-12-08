@@ -15,10 +15,10 @@ function Content({ page }: { page: Page }) {
   useEffect(() => {
     const titles: Record<Page, string> = {
       home: t.meta.title,
-      privacy: `${t.legal.privacyTitle} – Heartquest`,
-      terms: `${t.legal.termsTitle} – Heartquest`,
-      support: `${t.support.title} – Heartquest`,
-      join: `${t.join.heading} – Heartquest`,
+      privacy: `${t.legal.privacyTitle} – Crewquest`,
+      terms: `${t.legal.termsTitle} – Crewquest`,
+      support: `${t.support.title} – Crewquest`,
+      join: `${t.join.heading} – Crewquest`,
     };
     document.title = titles[page];
     document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
@@ -26,7 +26,7 @@ function Content({ page }: { page: Page }) {
 
   return (
     <div className="min-h-screen overflow-x-clip">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-heart focus:px-4 focus:py-2 focus:text-night">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:px-4 focus:py-2 focus:text-night">
         {t.nav.skip}
       </a>
       <Header />

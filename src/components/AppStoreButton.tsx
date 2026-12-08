@@ -25,7 +25,7 @@ export function AppStoreButton() {
   }
   return (
     <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"
-      className="inline-flex items-center gap-3 bg-white px-5 py-3 text-night transition hover:-translate-y-0.5 hover:bg-heart-light">
+      className="inline-flex items-center gap-3 bg-white px-5 py-3 text-night transition hover:-translate-y-0.5 hover:bg-accent-light">
       {content}
     </a>
   );
