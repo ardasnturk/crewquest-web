@@ -16,11 +16,12 @@ function appleSmartBanner(): Plugin {
 
 // /join/<CODE> has no real file: in dev and preview, serve the same entry GitHub Pages serves (404.html).
 function joinFallback(): Plugin {
-  const rewrite = (server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) =>
+  const rewrite = (server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => unknown } }): void => {
     server.middlewares.use((req, _res, next) => {
       if (/^\/join\/[^?]+/.test(req.url ?? "")) req.url = "/404.html";
       next();
     });
+  };
   return { name: "join-fallback", configureServer: rewrite, configurePreviewServer: rewrite };
 }
 
