@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Palette matches the app: night page, card, heart pink, gold, mint. Square corners everywhere. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  --color-night: #12152b;
+  --color-card: #232846;
+  --color-heart: #f37fb4;
+  --color-heart-light: #f7a8cb;
+  --color-gold: #ffc857;
+  --color-mint: #5fe0b5;
+  --color-muted: #a9b0d6;
+  --color-block: #8e9bcb;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-night text-white antialiased;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-heart;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
+h1, h2, h3 {
+  overflow-wrap: break-word;
+}
+
+/* Mission card: dark card with a pink top border. */
+.mission-card {
+  @apply bg-card;
+  border-top: 4px solid var(--color-heart);
+}
+
+.chip {
+  @apply inline-flex items-center bg-heart px-2.5 py-1 text-sm font-extrabold text-night;
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-bold transition;
+}
+.btn-primary { @apply bg-heart text-night hover:bg-heart-light; }
+.btn-ghost { @apply border border-block/50 text-white hover:border-heart hover:text-heart-light; }
+
+/* Stylized map grid */
+.map-grid {
+  background-color: #181c38;
+  background-image:
+    linear-gradient(rgba(142, 155, 203, 0.14) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(142, 155, 203, 0.14) 2px, transparent 2px),
+    linear-gradient(rgba(142, 155, 203, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(142, 155, 203, 0.07) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal[data-variant="scale"] { transform: scale(0.94); }
+.reveal[data-variant="left"] { transform: translate3d(-32px, 0, 0); }
+.reveal[data-variant="right"] { transform: translate3d(32px, 0, 0); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Stamp: "QUEST COMPLETE" ---------- */
+@keyframes stamp {
+  0% { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+  55% { transform: scale(0.94) rotate(-6deg); opacity: 1; }
+  75% { transform: scale(1.04) rotate(-8deg); }
+  100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+.stamp {
+  @apply inline-block border-[3px] border-mint px-3 py-1 text-2xl text-mint;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: rotate(-7deg);
+  animation: stamp 0.7s var(--ease-out-soft) 1.2s both;
+  background: rgba(18, 21, 43, 0.9);
+}
+
+/* ---------- Floating hearts ---------- */
+@keyframes floatUp {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate3d(var(--dx, 0px), -260px, 0) scale(1.1); opacity: 0; }
+}
+.float-heart {
+  position: absolute;
+  bottom: 0;
+  color: var(--color-heart);
+  animation: floatUp var(--dur, 7s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes pulsePin {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.pin-pulse { animation: pulsePin 2.2s ease-out infinite; }
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: pop 0.5s var(--ease-out-soft) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .stamp { animation: none; transform: rotate(-7deg); opacity: 1; }
+  .float-heart, .pin-pulse { animation: none; opacity: 0; }
+  .pop-in { animation: none; }
+  .btn { transition: none; }
+}

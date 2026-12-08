@@ -1,0 +1,45 @@
+# Heartquest web
+
+Site and invite links for the Heartquest iOS app (https://heartquest.ardasnturk.com). Vite + React 19 + Tailwind 4, Turkish and English.
+
+```
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # type-check + build into dist/
+npm run preview   # serves dist/
+```
+
+Pages: `/`, `/privacy/`, `/terms/`, `/support/`, `/join/<CODE>` (one HTML entry per page, no router).
+
+## Config (`src/config.ts`)
+
+- `APP_STORE_ID` is `null` until App Store Connect has created the app. While null, every App Store button is a disabled
+  "Yakında / Coming soon" state, the `apple-itunes-app` smart-banner meta is not emitted, and the invite page does not
+  redirect to the App Store (it shows the code and a coming-soon note). Set the ID and rebuild to turn all of that on;
+  `APP_STORE_URL` is derived from it.
+- `SITE_URL`, `SUPPORT_EMAIL`, `APP_SCHEME` (`heartquest`, used by "Open in app").
+
+## Invite deep links
+
+Invite URL: `https://heartquest.ardasnturk.com/join/XXXX-XXX`. Lowercase and a missing hyphen are accepted and normalized.
+
+- `public/.well-known/apple-app-site-association` (Universal Links, app ID `5JMD3VSD7N.com.ardasnturk.heartquest`,
+  path `/join/*`) and `public/.nojekyll` (so GitHub Pages serves `.well-known`). With the app installed iOS opens the app
+  directly and this page never loads; the page is the fallback (app missing, desktop, in-app browser).
+- GitHub Pages has no rewrites. `/join/ABCD-123` is not a real file, so Pages answers with `404.html`. `404.html` is a
+  full copy of the site entry (same script, absolute asset URLs), and `src/main.tsx` renders the join page whenever the
+  path starts with `/join`; any other unknown path gets a "page not found" card. `join/index.html` serves `/join/?c=ABCD-123`.
+  Browsers show the page correctly even though Pages sends status 404 (it is `noindex`).
+- Join page: crew-invite mission card, big code, copy button, "Open in app" (`heartquest://join/<CODE>`), App Store button.
+  iOS/iPadOS (iPadOS detected via `maxTouchPoints`) with `APP_STORE_ID` set: 2.5 s countdown with a cancel link, then the
+  App Store. Elsewhere: a QR code of the invite URL (client-side, `qrcode`, loaded lazily). Invalid code: friendly error card.
+- In `vite dev` / `vite preview` a small plugin serves `404.html` for `/join/*` so the same URL works locally.
+
+## Assets
+
+`scripts/make-assets.sh` renders `public/assets/icon.png` and `og.png` from `scripts/icon.svg` and `scripts/og.svg`
+(macOS `qlmanage` + `sips`).
+
+## Deploy
+
+Push to `main`; `.github/workflows/deploy.yml` builds and publishes `dist/` to GitHub Pages. `public/CNAME` holds the domain.
