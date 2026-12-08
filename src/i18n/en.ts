@@ -44,7 +44,7 @@ export const en: Dictionary = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Can my partner or friends see where I am?", a: "No. Your device location is used only on your phone to show your own position and the distance to a quest. It is never uploaded and never shared with the crew." },
+      { q: "Can my partner or friends see where I am?", a: "No. Your precise location is used only on your phone to show your own position and the distance to a quest. It is never uploaded and never shared with the crew. For the weather on the map, only a rough area (about 10 km) is sent to Open-Meteo." },
       { q: "How does a quest know it is completed?", a: "You mark it as done and the giver confirms and says thanks. There is no tracking of your movements." },
       { q: "Do I need an account?", a: "You sign in with Apple. We never see your Apple password, and you can hide your email address." },
       { q: "Is there advertising or tracking?", a: "No ads, no tracking, no third-party analytics." },
@@ -85,7 +85,11 @@ export const en: Dictionary = {
         "To run your crew we store: your display name, your chosen character, the crews you belong to and your role in them, the quests you give and receive (title, message, an optional place name and the coordinates of the place the giver chose), your hearts and streaks, your push notification token and your language.",
         "This data is stored with Supabase in a data center in the European Union.",
       ] },
-      { title: "Your location", paragraphs: ["Your device location is used only on your device, to show your own position on the map and your distance to a quest. It is never uploaded to our servers and never shared with other people. Coordinates stored with a quest are the place the giver picked on the map, not anyone's live position."] },
+      { title: "Your location", paragraphs: ["Your precise device location is used only on your device, to show your own position on the map and your distance to a quest. It is never uploaded to our servers and never shared with other people. Coordinates stored with a quest are the place the giver picked on the map, not anyone's live position."] },
+      { title: "Weather on the map", paragraphs: [
+        "To show the current weather on the map (rain, snow, fog and so on), the app sends an approximate area to Open-Meteo (open-meteo.com): your coordinates rounded to one decimal place, an area roughly 10 km across. Your precise location is never sent. There is no account, no identifier of yours is attached, and we do not store the area or the weather.",
+        "Weather data by Open-Meteo.com, licensed under CC BY 4.0.",
+      ] },
       { title: "No ads, no tracking", paragraphs: ["Heartquest contains no advertising, no tracking across apps or websites and no third-party analytics SDKs. We do not sell data."] },
       { title: "Subscriptions", paragraphs: ["Subscriptions are billed by Apple. We use RevenueCat to process purchase receipts and unlock Pro for your crew. RevenueCat receives an anonymous app user identifier and purchase information, not your payment details."] },
       { title: "Notifications", paragraphs: ["If you allow push notifications, your push token is stored so we can tell you about new quests and thank-yous. You can turn them off in iOS Settings."] },
@@ -111,7 +115,7 @@ export const en: Dictionary = {
     faq: [
       { q: "I tapped an invite link and nothing opened the app.", a: "Install Heartquest first, then tap the link again or enter the code from the invite page in the app." },
       { q: "How do I delete my account?", a: "In the app under Settings, or email support@ardasnturk.com." },
-      { q: "Who can see my location?", a: "Nobody. It stays on your device." },
+      { q: "Who can see my location?", a: "Nobody. Your precise location stays on your device; only a rough area (about 10 km) is sent to Open-Meteo for the weather on the map." },
       { q: "How do I cancel Pro?", a: "In iOS Settings, tap your name, then Subscriptions, then Heartquest." },
       { q: "I lost my crew after changing phones.", a: "Sign in with the same Apple ID and your crews come back." },
     ],

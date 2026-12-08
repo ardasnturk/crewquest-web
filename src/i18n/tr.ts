@@ -44,7 +44,7 @@ export const tr: Dictionary = {
   faq: {
     title: "Sorular",
     items: [
-      { q: "Sevgilim ya da arkadaşlarım nerede olduğumu görebilir mi?", a: "Hayır. Cihaz konumun yalnızca telefonunda, kendi yerini ve göreve olan mesafeni göstermek için kullanılır. Hiçbir zaman sunucuya yüklenmez ve ekiple paylaşılmaz." },
+      { q: "Sevgilim ya da arkadaşlarım nerede olduğumu görebilir mi?", a: "Hayır. Tam konumun yalnızca telefonunda, kendi yerini ve göreve olan mesafeni göstermek için kullanılır. Hiçbir zaman sunucuya yüklenmez ve ekiple paylaşılmaz. Haritadaki hava durumu için Open-Meteo'ya yalnızca yaklaşık bir bölge (10 km kadar) gönderilir." },
       { q: "Görevin tamamlandığı nasıl anlaşılıyor?", a: "Görevi tamamlandı olarak işaretlersin, veren kişi onaylar ve teşekkür eder. Hareketlerin takip edilmez." },
       { q: "Hesap açmam gerekiyor mu?", a: "Apple ile giriş yaparsın. Apple şifreni asla görmeyiz, e-posta adresini gizleyebilirsin." },
       { q: "Reklam ya da takip var mı?", a: "Reklam yok, takip yok, üçüncü taraf analiz aracı yok." },
@@ -85,7 +85,11 @@ export const tr: Dictionary = {
         "Ekibinin çalışması için şunları saklarız: görünen adın, seçtiğin karakter, üyesi olduğun ekipler ve rolün, verdiğin ve aldığın görevler (başlık, mesaj, isteğe bağlı yer adı ve görevi verenin seçtiği yerin koordinatları), kalplerin ve serilerin, bildirim (push) jetonun ve dilin.",
         "Bu veriler Avrupa Birliği'ndeki bir veri merkezinde Supabase üzerinde saklanır.",
       ] },
-      { title: "Konumun", paragraphs: ["Cihaz konumun yalnızca cihazında, haritada kendi yerini ve göreve olan mesafeni göstermek için kullanılır. Sunucularımıza yüklenmez ve başkalarıyla paylaşılmaz. Bir görevle saklanan koordinatlar, görevi verenin haritada seçtiği yerdir; kimsenin canlı konumu değildir."] },
+      { title: "Konumun", paragraphs: ["Tam cihaz konumun yalnızca cihazında, haritada kendi yerini ve göreve olan mesafeni göstermek için kullanılır. Sunucularımıza yüklenmez ve başkalarıyla paylaşılmaz. Bir görevle saklanan koordinatlar, görevi verenin haritada seçtiği yerdir; kimsenin canlı konumu değildir."] },
+      { title: "Haritada hava durumu", paragraphs: [
+        "Haritada o anki havayı (yağmur, kar, sis vb.) göstermek için uygulama Open-Meteo'ya (open-meteo.com) yaklaşık bir bölge gönderir: koordinatlarının bir ondalık basamağa yuvarlanmış hâli, yani 10 km kadar genişliğinde bir alan. Tam konumun asla gönderilmez. Hesap yoktur, sana ait bir kimlik eklenmez; bölgeyi ya da hava durumunu saklamayız.",
+        "Hava durumu verisi: Open-Meteo.com (CC BY 4.0 lisansıyla).",
+      ] },
       { title: "Reklam yok, takip yok", paragraphs: ["Heartquest'te reklam, uygulamalar ya da web siteleri arasında takip ve üçüncü taraf analiz SDK'sı yoktur. Veri satmayız."] },
       { title: "Abonelikler", paragraphs: ["Abonelikler Apple üzerinden faturalanır. Satın alma makbuzlarını işlemek ve ekibin için Pro'yu açmak üzere RevenueCat kullanırız. RevenueCat anonim bir uygulama kullanıcı kimliği ve satın alma bilgisi alır; ödeme bilgilerini almaz."] },
       { title: "Bildirimler", paragraphs: ["Bildirimlere izin verirsen, yeni görevleri ve teşekkürleri haber verebilmek için push jetonun saklanır. iOS Ayarlar'dan istediğin zaman kapatabilirsin."] },
@@ -111,7 +115,7 @@ export const tr: Dictionary = {
     faq: [
       { q: "Davet linkine dokundum ama uygulama açılmadı.", a: "Önce Heartquest'i kur, sonra linke tekrar dokun ya da davet sayfasındaki kodu uygulamaya gir." },
       { q: "Hesabımı nasıl silerim?", a: "Uygulamada Ayarlar'dan ya da support@ardasnturk.com adresine e-posta ile." },
-      { q: "Konumumu kim görebilir?", a: "Kimse. Konumun cihazında kalır." },
+      { q: "Konumumu kim görebilir?", a: "Kimse. Tam konumun cihazında kalır; haritadaki hava durumu için Open-Meteo'ya yalnızca yaklaşık bir bölge (10 km kadar) gönderilir." },
       { q: "Pro'yu nasıl iptal ederim?", a: "iOS Ayarlar'da adına dokun, sonra Abonelikler, sonra Heartquest." },
       { q: "Telefon değiştirince ekibimi kaybettim.", a: "Aynı Apple Kimliği ile giriş yap, ekiplerin geri gelir." },
     ],
