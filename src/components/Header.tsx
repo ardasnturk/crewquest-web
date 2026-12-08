@@ -1,22 +1,22 @@
 import { useState } from "react";
 import { APP_STORE_URL } from "../config";
-import { useLanguage } from "../i18n";
+import { localize, useLanguage } from "../i18n";
 import { Icon } from "./Icon";
 import { LanguageSelect } from "./LanguageSelect";
 
 export function Header() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [open, setOpen] = useState(false);
   const links = [
-    { href: "/#how", label: t.nav.how },
-    { href: "/#features", label: t.nav.features },
-    { href: "/#pro", label: t.nav.pro },
-    { href: "/#faq", label: t.nav.faq },
+    { href: localize("/#how", language), label: t.nav.how },
+    { href: localize("/#features", language), label: t.nav.features },
+    { href: localize("/#pro", language), label: t.nav.pro },
+    { href: localize("/#faq", language), label: t.nav.faq },
   ];
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-block/20 bg-night/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <a href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
+        <a href={localize("/", language)} className="flex shrink-0 items-center gap-2.5" onClick={() => setOpen(false)}>
           <img src="/assets/icon.png" alt="" width={32} height={32} className="h-8 w-8" />
           <span className="display text-2xl">Crewquest</span>
         </a>
@@ -28,9 +28,11 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSelect className="text-white" />
           {APP_STORE_URL && (
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden !py-2 text-sm sm:inline-flex">
-              {t.nav.download}
-            </a>
+            <span className="hidden sm:block">
+              <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary !py-2 text-sm">
+                {t.nav.download}
+              </a>
+            </span>
           )}
           <button type="button" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}
             className="inline-flex h-9 w-9 items-center justify-center border border-block/40 lg:hidden">

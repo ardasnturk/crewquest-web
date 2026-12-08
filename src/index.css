@@ -45,6 +45,16 @@ body {
   line-height: 0.95;
 }
 
+/* The condensed Latin display face has no CJK glyphs: use a bold system CJK face and no uppercase tracking there. */
+html:lang(ja) .display,
+html:lang(ko) .display,
+html:lang(zh-Hans) .display {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Apple SD Gothic Neo", "PingFang SC", "Noto Sans CJK JP", "Noto Sans CJK KR", "Noto Sans CJK SC", "Yu Gothic", "Malgun Gothic", "Microsoft YaHei", sans-serif;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
 h1, h2, h3 {
   overflow-wrap: break-word;
 }

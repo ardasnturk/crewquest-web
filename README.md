@@ -2,7 +2,7 @@
 
 Site and invite links for the Crewquest iOS app (https://crewquest.ardasnturk.com; repo and bundle IDs keep the old
 `heartquest` name). The old host `heartquest.ardasnturk.com` is served by the separate `heartquest-redirect` site, which
-sends every path to the same path here and serves the same AASA. Vite + React 19 + Tailwind 4, Turkish and English.
+sends every path to the same path here and serves the same AASA. Vite + React 19 + Tailwind 4, in the app's 11 languages.
 
 ```
 npm install
@@ -12,6 +12,17 @@ npm run preview   # serves dist/
 ```
 
 Pages: `/`, `/privacy/`, `/terms/`, `/support/`, `/join/<CODE>` (one HTML entry per page, no router).
+
+## Languages
+
+English (root), Turkish, German, French, Spanish, Italian, Brazilian Portuguese, Dutch, Japanese, Korean and Simplified
+Chinese: `src/i18n/<language>.ts`, all typed by `src/i18n/types.ts`. Home, privacy, terms and support exist once per
+language at `/<slug>/...` (`/de/privacy/`, `/pt-br/terms/`, `/zh-hans/support/`; English stays at `/privacy/` etc.).
+After `vite build`, the `localizedPages` plugin in `vite.config.ts` copies each built page into every language folder with
+that language's `<html lang>`, title, description, canonical and `hreflang` links, and writes `dist/sitemap.xml` and
+`dist/robots.txt`. The page text is rendered by React from the URL's language folder (unprefixed pages, such as `/join/<CODE>`,
+use the saved choice, then the browser language). The picker navigates to the other language's URL. `{email}` and `{eula}` in
+the texts are filled from `src/config.ts`. en-GB is served by English.
 
 ## Config (`src/config.ts`)
 

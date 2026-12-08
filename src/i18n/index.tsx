@@ -1,19 +1,28 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { LANGUAGES, type Dictionary, type Language } from "./types";
-import { en } from "./en";
-import { tr } from "./tr";
+import { DICTIONARIES } from "./dictionaries";
+import { LANGUAGES, languageFromPath, pagePath, type Dictionary, type Language, type LocalizedPage } from "./types";
 
 export * from "./types";
 
-const DICTIONARIES: Record<Language, Dictionary> = { en, tr };
 const STORAGE_KEY = "heartquest-language";
 
 function isLanguage(value: string | null | undefined): value is Language {
   return !!value && (LANGUAGES as readonly string[]).includes(value);
 }
 
-/** ?lang=en, then the saved choice, then the browser languages, then English. */
+/** Maps a browser language tag (pt-PT, zh-CN, de-AT ...) to one of ours. Traditional Chinese falls back to English. */
+function fromBrowserTag(tag: string): Language | null {
+  const lower = tag.toLowerCase();
+  const base = lower.split("-")[0];
+  if (base === "pt") return "pt-BR";
+  if (base === "zh") return /hant|-tw|-hk|-mo/.test(lower) ? null : "zh-Hans";
+  return isLanguage(base) ? base : null;
+}
+
+/** The /<language>/ folder of the URL, then ?lang=, then the saved choice, then the browser languages, then English. */
 function detect(): Language {
+  const fromPath = languageFromPath(window.location.pathname);
+  if (fromPath) return fromPath;
   const query = new URLSearchParams(window.location.search).get("lang");
   if (isLanguage(query)) return query;
   try {
@@ -23,8 +32,8 @@ function detect(): Language {
     // Storage can be unavailable (private mode); fall through.
   }
   for (const preferred of navigator.languages ?? [navigator.language]) {
-    const base = preferred.toLowerCase().split("-")[0];
-    if (isLanguage(base)) return base;
+    const match = fromBrowserTag(preferred);
+    if (match) return match;
   }
   return "en";
 }
@@ -46,15 +55,30 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   const setLanguage = (next: Language) => {
-    setLanguageState(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore: the choice just won't be remembered.
     }
+    // Home, privacy, terms and support have one URL per language: go there. The invite and 404 pages just switch text.
+    const page = document.body.dataset.page as LocalizedPage | "join" | undefined;
+    if (page && page !== "join" && !window.location.pathname.startsWith("/join")) {
+      const target = pagePath(page, next);
+      if (window.location.pathname !== target) {
+        window.location.assign(target);
+        return;
+      }
+    }
+    setLanguageState(next);
   };
 
   return <LanguageContext.Provider value={{ language, t, setLanguage }}>{children}</LanguageContext.Provider>;
+}
+
+/** Prefixes a site path (/privacy/, /#faq, /) with the current language folder. */
+export function localize(path: string, language: Language): string {
+  const slug = language === "en" ? "" : pagePath("home", language);
+  return slug ? `${slug}${path.replace(/^\//, "")}` : path;
 }
 
 export function useLanguage(): LanguageContextValue {

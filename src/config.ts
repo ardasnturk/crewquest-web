@@ -12,3 +12,6 @@ export const APP_STORE_URL: string | null = APP_STORE_ID ? `https://apps.apple.c
 
 /** Custom URL scheme fallback, used by the "Open in app" button on the invite page. */
 export const APP_SCHEME = "heartquest";
+
+/** Apple's standard EULA, referenced by the terms and the subscription screens. */
+export const EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AppStoreButton } from "../components/AppStoreButton";
 import { Icon, StarGlyph } from "../components/Icon";
 import { APP_SCHEME, APP_STORE_URL, SITE_URL } from "../config";
-import { useLanguage } from "../i18n";
+import { localize, useLanguage } from "../i18n";
 import { codeFromLocation, isIOS, normalizeCode } from "../lib/invite";
 
 const REDIRECT_MS = 2500;
@@ -59,7 +59,7 @@ function InviteQR({ url }: { url: string }) {
 }
 
 export function Join() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const code = normalizeCode(codeFromLocation(window.location));
   const ios = useRef(isIOS()).current;
   const { remaining, cancel } = useRedirectCountdown(!!code && ios && !!APP_STORE_URL);
@@ -72,7 +72,7 @@ export function Join() {
         <div className="mission-card p-8">
           <h1 className="display text-4xl">{t.join.notFoundTitle}</h1>
           <p className="mt-3 text-muted">{t.join.notFoundText}</p>
-          <a href="/" className="btn btn-primary mt-6">{t.join.home}</a>
+          <a href={localize("/", language)} className="btn btn-primary mt-6">{t.join.home}</a>
         </div>
       </section>
     );
@@ -85,7 +85,7 @@ export function Join() {
           <p className="chip">!</p>
           <h1 className="display mt-4 text-4xl">{t.join.invalidTitle}</h1>
           <p className="mt-3 text-muted">{t.join.invalidText}</p>
-          <a href="/" className="btn btn-primary mt-6">{t.join.home}</a>
+          <a href={localize("/", language)} className="btn btn-primary mt-6">{t.join.home}</a>
         </div>
       </section>
     );

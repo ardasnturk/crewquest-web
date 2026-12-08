@@ -1,5 +1,5 @@
 import { Icon } from "../components/Icon";
-import { useLanguage, type LegalSection } from "../i18n";
+import { localize, useLanguage, type LegalSection } from "../i18n";
 
 const LINK = /(https?:\/\/[^\s]+|[\w.+-]+@[\w-]+\.[\w.]+)/g;
 
@@ -13,13 +13,13 @@ function linkify(text: string) {
 }
 
 export function Legal({ kind }: { kind: "privacy" | "terms" }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const title = kind === "privacy" ? t.legal.privacyTitle : t.legal.termsTitle;
   const intro = kind === "privacy" ? t.legal.privacyIntro : t.legal.termsIntro;
   const sections: LegalSection[] = kind === "privacy" ? t.legal.privacySections : t.legal.termsSections;
   return (
     <article className="mx-auto max-w-3xl px-4 pb-24 pt-28 sm:px-6">
-      <a href="/" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent-light">
+      <a href={localize("/", language)} className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-accent-light">
         <Icon name="arrowLeft" className="h-4 w-4" />
         {t.legal.back}
       </a>
