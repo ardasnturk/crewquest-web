@@ -28,7 +28,7 @@ export const tr: Dictionary = {
   features: {
     title: "Oyun gibi hissettirmek için yapıldı",
     items: [
-      { icon: "map", title: "Günü takip eden harita", text: "Sabah ışığı, akşam ışıltısı, yağmur: harita günün saatine ve bulunduğun yerdeki havaya göre değişir." },
+      { icon: "map", title: "Günü takip eden harita", text: "Sabah ışığı, akşam ışıltısı: harita bulunduğun yerdeki günün saatine göre değişir. Bir görevde Yola çık'a dokun, harita seni oraya götürsün." },
       { icon: "character", title: "İğne değil, karakter", text: "Ekipteki herkes bir karakter seçer ve haritada sıradan bir konum iğnesi yerine o karakterle görünür." },
       { icon: "lock", title: "Sadece kendi konumun", text: "Kendini ve göreve olan uzaklığını görürsün. Başka kimse nerede olduğunu görmez." },
       { icon: "star", title: "Tüm ekip için puan", text: "Biten her görev puan kazandırır. Puanın nasıl görüneceğini ekibin seçer: yıldız, jeton, taç ve daha fazlası." },
@@ -44,7 +44,7 @@ export const tr: Dictionary = {
   faq: {
     title: "Sorular",
     items: [
-      { q: "Ekibim nerede olduğumu görebilir mi?", a: "Hayır. Hassas konumun yalnızca telefonunda, kendi yerini ve göreve olan uzaklığını göstermek için kullanılır. Hiçbir zaman yüklenmez, ekiple paylaşılmaz. Haritadaki hava durumu için Open-Meteo'ya yalnızca kaba bir bölge (yaklaşık 11 km) gönderilir." },
+      { q: "Ekibim nerede olduğumu görebilir mi?", a: "Hayır. Hassas konumun yalnızca telefonunda, kendi yerini ve göreve olan uzaklığını göstermek için ve başlattığın bir yol tarifi sırasında kullanılır. Hiçbir zaman yüklenmez, ekiple paylaşılmaz. Yol tarifi başlattığında rota isteği (başlangıç ve bitiş noktası) Apple Haritalar'a gider." },
       { q: "Bir görev nasıl tamamlanır?", a: "Görevi yapıldı olarak işaretlersin, görevi veren kişi de teşekkür eder. Hareketlerin takip edilmez." },
       { q: "Hesap gerekli mi?", a: "Apple ile giriş yaparsın. Apple şifreni hiçbir zaman görmeyiz, e-posta adresini de gizleyebilirsin." },
       { q: "Reklam ya da takip var mı?", a: "Reklam yok, takip yok, analiz SDK'sı yok." },
@@ -86,10 +86,7 @@ export const tr: Dictionary = {
         "Bu veriler, Avrupa Birliği'ndeki bir veri merkezinde Supabase ile saklanır.",
       ] },
       { title: "Konumun", paragraphs: ["Cihazının hassas konumu yalnızca cihazında, haritada kendi yerini ve göreve olan uzaklığını göstermek için kullanılır. Sunucularımıza yüklenmez ve başkalarıyla paylaşılmaz. Bir görevle saklanan koordinatlar, görevi verenin haritada seçtiği yere aittir; kimsenin canlı konumuna değil."] },
-      { title: "Haritada hava durumu", paragraphs: [
-        "Haritada güncel hava durumunu (yağmur, kar, sis vb.) göstermek için uygulama Open-Meteo'ya (open-meteo.com) yaklaşık bir bölge gönderir: koordinatların bir ondalık basamağa yuvarlanmış hali, yani yaklaşık 11 km genişliğinde bir kare. Hassas konumun asla gönderilmez. Open-Meteo hesap gerektirmez, sana ait hiçbir tanımlayıcı eklenmez ve bölgeyi ya da hava durumunu saklamayız. Her web servisi gibi Open-Meteo da telefonun ona bağlandığında IP adresini görebilir.",
-        "Hava durumu verisi Open-Meteo.com'dan, CC BY 4.0 lisanslıdır.",
-      ] },
+      { title: "Yol tarifi ve rotalar", paragraphs: ["Uygulamada bir yol tarifi başlattığında rota için Apple Haritalar'a (MapKit) sorulur: rota isteği (başlangıç ve bitiş noktası) Apple'a gider. Canlı konumun yalnızca cihazında, rota, mesafe ve varış kontrolü için kullanılır; sunucularımıza gönderilmez, ekibine gösterilmez. Başlattığın bir yol tarifi sürerken uygulama konumunu arka planda da kullanır (iOS konum göstergesini gösterir), böylece rota ve Canlı Etkinlik güncel kalır; vardığında, Bitir'e dokunduğunda ya da görev bittiğinde durur. Apple Watch uygulaması görevlerini iPhone'undan alır ve kendi konumunu yalnızca saatte kullanır."] },
       { title: "Harita karoları", paragraphs: ["Haritanın kendisi (karolar, yazı tipleri ve ikonlar), OpenStreetMap verisine dayanan OpenFreeMap'ten (openfreemap.org) yüklenir. Telefonun baktığın bölgenin karolarını OpenFreeMap'ten ister; dolayısıyla karo sunucusu IP adresini ve istenen karoları görür. Bu bilgiyi biz almayız ve hesabından hiçbir şey gönderilmez."] },
       { title: "Yer arama", paragraphs: ["Görev verirken bir yer aradığında uygulama Apple Haritalar'ı kullanır: arama metnin ve baktığın harita bölgesi, eşleşen yerleri bulmak için Apple'a gönderilir. Aramalarını saklamayız."] },
       { title: "Satın alımlar", paragraphs: ["Crewquest Pro'nun ödemesini Apple alır. Satın alımları doğrulamak ve ekibin için Pro'yu açmak üzere RevenueCat'i (revenuecat.com) kullanırız. RevenueCat, uygulama kullanıcı kimliği olarak hesap tanımlayıcını ve Apple'dan gelen ürün, tarih ve durum gibi satın alma bilgilerini alır. Ödeme bilgilerini almaz."] },
@@ -129,7 +126,7 @@ export const tr: Dictionary = {
       { q: "Pro'yu nasıl iptal ederim?", a: "iOS Ayarlar'da adına, sonra Abonelikler'e, ardından Crewquest Pro'ya dokun ve İptal Et'i seç. Pro, ödediğin dönemin sonuna kadar aktif kalır." },
       { q: "Hesabımı nasıl silerim?", a: "Uygulamada Ayarlar'ı aç ve Hesabı sil'e dokun. Profilin, üyeliklerin, görevlerin ve yaptığın şikâyetler silinir. {email} adresine e-posta da atabilirsin." },
       { q: "Davet kodları nasıl çalışır?", a: "Her ekibin ABCD-123 gibi görünen bir davet kodu ve bir bağlantısı vardır. Katılmak için bağlantıyı aç ya da kodu uygulamaya gir. Bağlantıya dokununca uygulama açılmazsa önce Crewquest'i yükle, sonra bağlantıya tekrar dokun." },
-      { q: "Konumumu kim görebilir?", a: "Kimse. Hassas konumun cihazında kalır. Hava durumu için Open-Meteo'ya yalnızca kaba bir bölge (yaklaşık 11 km) gönderilir; harita karoları ise IP adresini görebilen OpenFreeMap'ten gelir." },
+      { q: "Konumumu kim görebilir?", a: "Kimse. Hassas konumun cihazında kalır; sunucularımıza ya da ekibine gönderilmez. Yol tarifi başlattığında rota istekleri (başlangıç ve bitiş noktası) Apple Haritalar'a gider; harita karoları ise IP adresini görebilen OpenFreeMap'ten gelir." },
       { q: "Telefon değiştirince ekibimi kaybettim.", a: "Aynı Apple Hesabı ile giriş yap, ekiplerin geri gelir." },
     ],
   },

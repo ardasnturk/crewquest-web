@@ -28,7 +28,7 @@ export const en: Dictionary = {
   features: {
     title: "Made to feel like a game",
     items: [
-      { icon: "map", title: "A map that follows the day", text: "Morning light, evening glow, rain: the map changes with the time of day and the weather where you are." },
+      { icon: "map", title: "A map that follows the day", text: "Morning light, evening glow: the map changes with the time of day where you are. Tap Let's go on a quest and it guides you there." },
       { icon: "character", title: "Characters, not pins", text: "Everyone in the crew picks a character and shows up as it, instead of a plain location pin." },
       { icon: "lock", title: "Only your own location", text: "You see yourself and your distance to a quest. Nobody else sees where you are." },
       { icon: "star", title: "Points for the whole crew", text: "Every finished quest earns points. Your crew picks what they look like: stars, coins, crowns and more." },
@@ -44,7 +44,7 @@ export const en: Dictionary = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Can my crew see where I am?", a: "No. Your precise location is used only on your phone to show your own position and the distance to a quest. It is never uploaded and never shared with the crew. For the weather on the map, only a rough area (about 11 km) is sent to Open-Meteo." },
+      { q: "Can my crew see where I am?", a: "No. Your precise location is used only on your phone to show your own position and the distance to a quest, and during a navigation you start. It is never uploaded and never shared with the crew. When you start a navigation, the route request (start and end point) goes to Apple Maps." },
       { q: "How does a quest get completed?", a: "You mark it as done and the person who gave it says thanks. There is no tracking of your movements." },
       { q: "Do I need an account?", a: "You sign in with Apple. We never see your Apple password, and you can hide your email address." },
       { q: "Is there advertising or tracking?", a: "No ads, no tracking, no analytics SDKs." },
@@ -86,10 +86,7 @@ export const en: Dictionary = {
         "This data is stored with Supabase in a data center in the European Union.",
       ] },
       { title: "Your location", paragraphs: ["Your precise device location is used only on your device, to show your own position on the map and your distance to a quest. It is never uploaded to our servers and never shared with other people. The coordinates stored with a quest belong to the place the giver picked on the map, not to anyone's live position."] },
-      { title: "Weather on the map", paragraphs: [
-        "To show the current weather on the map (rain, snow, fog and so on), the app sends an approximate area to Open-Meteo (open-meteo.com): your coordinates rounded to one decimal place, a square roughly 11 km across. Your precise location is never sent. Open-Meteo needs no account, no identifier of yours is attached, and we do not store the area or the weather. Like any web service, Open-Meteo can see your IP address when your phone contacts it.",
-        "Weather data by Open-Meteo.com, licensed under CC BY 4.0.",
-      ] },
+      { title: "Navigation and routes", paragraphs: ["When you start a navigation in the app, it asks Apple Maps (MapKit) for a route: the route request (start and end point) goes to Apple. Your live location is used only on your device for the route, your distance and the arrival check; it is never sent to our servers or shown to your crew. While a navigation you started is running, the app keeps using your location in the background (iOS shows its location indicator) so the route and the Live Activity stay current; this stops when you arrive, tap Finish, or the quest ends. The Apple Watch app gets your quests from your iPhone and uses its own location only on the watch."] },
       { title: "Map tiles", paragraphs: ["The map itself (tiles, fonts and icons) is loaded from OpenFreeMap (openfreemap.org), built on OpenStreetMap data. Your phone asks OpenFreeMap for the tiles of the area you are viewing, so the tile host sees your IP address and the tiles requested. We do not receive that information, and nothing from your account is sent."] },
       { title: "Place search", paragraphs: ["When you search for a place while giving a quest, the app uses Apple Maps: your search text and the map area you are looking at are sent to Apple to find matching places. We do not store your searches."] },
       { title: "Purchases", paragraphs: ["Crewquest Pro is billed by Apple. We use RevenueCat (revenuecat.com) to check purchases and unlock Pro for your crew. RevenueCat receives your account identifier as the app user ID, together with purchase information from Apple such as the product, dates and status. It does not receive your payment details."] },
@@ -129,7 +126,7 @@ export const en: Dictionary = {
       { q: "How do I cancel Pro?", a: "In iOS Settings, tap your name, then Subscriptions, then Crewquest Pro, and choose Cancel. Pro stays active until the end of the period you paid for." },
       { q: "How do I delete my account?", a: "In the app, open Settings and tap Delete account. Your profile, memberships, quests and reports you filed are removed. You can also email {email}." },
       { q: "How do invite codes work?", a: "Every crew has an invite code that looks like ABCD-123, plus a link. Open the link or enter the code in the app to join. If tapping a link does not open the app, install Crewquest first and tap the link again." },
-      { q: "Who can see my location?", a: "Nobody. Your precise location stays on your device. Only a rough area (about 11 km) is sent to Open-Meteo for the weather, and the map tiles come from OpenFreeMap, which can see your IP address." },
+      { q: "Who can see my location?", a: "Nobody. Your precise location stays on your device and is never sent to our servers or your crew. Route requests (start and end point) go to Apple Maps when you start a navigation, and the map tiles come from OpenFreeMap, which can see your IP address." },
       { q: "I lost my crew after changing phones.", a: "Sign in with the same Apple Account and your crews come back." },
     ],
   },

@@ -28,7 +28,7 @@ export const fr: Dictionary = {
   features: {
     title: "Pensé pour ressembler à un jeu",
     items: [
-      { icon: "map", title: "Une carte qui suit la journée", text: "Lumière du matin, lueur du soir, pluie : la carte change avec l’heure et la météo de l’endroit où tu es." },
+      { icon: "map", title: "Une carte qui suit la journée", text: "Lumière du matin, lueur du soir : la carte change avec l’heure de l’endroit où tu es. Touche En route sur une quête et elle te guide jusqu’à elle." },
       { icon: "character", title: "Des personnages, pas des épingles", text: "Chaque membre de la bande choisit un personnage et apparaît sous ses traits, au lieu d’une simple épingle de position." },
       { icon: "lock", title: "Seulement ta propre position", text: "Tu te vois toi-même et ta distance à une quête. Personne d’autre ne voit où tu es." },
       { icon: "star", title: "Des points pour toute la bande", text: "Chaque quête terminée rapporte des points. Ta bande choisit leur apparence : étoiles, pièces, couronnes et plus encore." },
@@ -44,7 +44,7 @@ export const fr: Dictionary = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Ma bande peut-elle voir où je suis ?", a: "Non. Ta position précise sert uniquement sur ton téléphone, pour afficher ta propre position et la distance jusqu’à une quête. Elle n’est jamais envoyée ni partagée avec la bande. Pour la météo sur la carte, seule une zone approximative (environ 11 km) est envoyée à Open-Meteo." },
+      { q: "Ma bande peut-elle voir où je suis ?", a: "Non. Ta position précise sert uniquement sur ton téléphone, pour afficher ta propre position et la distance jusqu’à une quête, et pendant une navigation que tu lances. Elle n’est jamais envoyée ni partagée avec la bande. Quand tu lances une navigation, la demande d’itinéraire (point de départ et d’arrivée) est envoyée à Apple Plans." },
       { q: "Comment une quête est-elle accomplie ?", a: "Tu la marques comme faite et la personne qui l’a donnée te dit merci. Tes déplacements ne sont pas suivis." },
       { q: "Faut-il un compte ?", a: "Tu te connectes avec Apple. Nous ne voyons jamais ton mot de passe Apple, et tu peux masquer ton adresse e-mail." },
       { q: "Y a-t-il de la publicité ou du suivi ?", a: "Pas de pub, pas de suivi, pas de SDK d’analyse." },
@@ -86,10 +86,7 @@ export const fr: Dictionary = {
         "Ces données sont stockées chez Supabase, dans un centre de données de l’Union européenne.",
       ] },
       { title: "Ta position", paragraphs: ["La position précise de ton appareil est utilisée uniquement sur ton appareil, pour afficher ta propre position sur la carte et ta distance jusqu’à une quête. Elle n’est jamais envoyée à nos serveurs ni partagée avec d’autres personnes. Les coordonnées enregistrées avec une quête sont celles du lieu choisi sur la carte par la personne qui la donne, pas la position en direct de qui que ce soit."] },
-      { title: "Météo sur la carte", paragraphs: [
-        "Pour afficher la météo actuelle sur la carte (pluie, neige, brouillard, etc.), l’app envoie une zone approximative à Open-Meteo (open-meteo.com) : tes coordonnées arrondies à une décimale, soit un carré d’environ 11 km de côté. Ta position précise n’est jamais envoyée. Open-Meteo ne demande aucun compte, aucun identifiant te concernant n’est joint, et nous ne conservons ni la zone ni la météo. Comme tout service web, Open-Meteo peut voir ton adresse IP quand ton téléphone le contacte.",
-        "Données météo par Open-Meteo.com, sous licence CC BY 4.0.",
-      ] },
+      { title: "Navigation et itinéraires", paragraphs: ["Quand tu lances une navigation dans l’app, elle demande un itinéraire à Apple Plans (MapKit) : la demande d’itinéraire (point de départ et d’arrivée) est envoyée à Apple. Ta position en direct sert uniquement sur ton appareil, pour l’itinéraire, la distance et la détection d’arrivée ; elle n’est jamais envoyée à nos serveurs ni montrée à ta bande. Tant qu’une navigation que tu as lancée est en cours, l’app utilise ta position aussi en arrière-plan (iOS affiche son indicateur de localisation) pour garder l’itinéraire et l’activité en direct à jour ; cela s’arrête quand tu arrives, touches Terminer ou que la quête se termine. L’app Apple Watch reçoit tes quêtes depuis ton iPhone et n’utilise sa propre position que sur la montre."] },
       { title: "Tuiles de la carte", paragraphs: ["La carte elle-même (tuiles, polices et icônes) est chargée depuis OpenFreeMap (openfreemap.org), à partir des données d’OpenStreetMap. Ton téléphone demande à OpenFreeMap les tuiles de la zone que tu regardes ; l’hébergeur des tuiles voit donc ton adresse IP et les tuiles demandées. Nous ne recevons pas ces informations et rien de ton compte n’est envoyé."] },
       { title: "Recherche de lieux", paragraphs: ["Quand tu cherches un lieu en donnant une quête, l’app utilise Plans d’Apple : ton texte de recherche et la zone de carte que tu regardes sont envoyés à Apple pour trouver des lieux correspondants. Nous ne conservons pas tes recherches."] },
       { title: "Achats", paragraphs: ["Crewquest Pro est facturé par Apple. Nous utilisons RevenueCat (revenuecat.com) pour vérifier les achats et activer Pro pour ta bande. RevenueCat reçoit l’identifiant de ton compte comme identifiant d’utilisateur de l’app, ainsi que les informations d’achat d’Apple, comme le produit, les dates et le statut. Il ne reçoit pas tes données de paiement."] },
@@ -129,7 +126,7 @@ export const fr: Dictionary = {
       { q: "Comment résilier Pro ?", a: "Dans les Réglages d’iOS, touche ton nom, puis Abonnements, puis Crewquest Pro, et choisis Annuler. Pro reste actif jusqu’à la fin de la période payée." },
       { q: "Comment supprimer mon compte ?", a: "Dans l’app, ouvre Réglages et touche Supprimer le compte. Ton profil, tes appartenances, tes quêtes et les signalements que tu as faits sont supprimés. Tu peux aussi écrire à {email}." },
       { q: "Comment fonctionnent les codes d’invitation ?", a: "Chaque bande a un code d’invitation du type ABCD-123 et un lien. Ouvre le lien ou saisis le code dans l’app pour rejoindre la bande. Si le lien n’ouvre pas l’app, installe d’abord Crewquest puis touche à nouveau le lien." },
-      { q: "Qui peut voir ma position ?", a: "Personne. Ta position précise reste sur ton appareil. Seule une zone approximative (environ 11 km) est envoyée à Open-Meteo pour la météo, et les tuiles de la carte viennent d’OpenFreeMap, qui peut voir ton adresse IP." },
+      { q: "Qui peut voir ma position ?", a: "Personne. Ta position précise reste sur ton appareil et n’est jamais envoyée à nos serveurs ni à ta bande. Les demandes d’itinéraire (départ et arrivée) vont à Apple Plans quand tu lances une navigation, et les tuiles de la carte viennent d’OpenFreeMap, qui peut voir ton adresse IP." },
       { q: "J’ai perdu ma bande en changeant de téléphone.", a: "Connecte-toi avec le même compte Apple et tes bandes reviennent." },
     ],
   },

@@ -28,7 +28,7 @@ export const de: Dictionary = {
   features: {
     title: "Fühlt sich an wie ein Spiel",
     items: [
-      { icon: "map", title: "Eine Karte, die den Tag mitmacht", text: "Morgenlicht, Abendglühen, Regen: Die Karte ändert sich mit der Tageszeit und dem Wetter bei dir." },
+      { icon: "map", title: "Eine Karte, die den Tag mitmacht", text: "Morgenlicht, Abendglühen: Die Karte ändert sich mit der Tageszeit bei dir. Tippe bei einer Quest auf Los geht's und sie führt dich hin." },
       { icon: "character", title: "Figuren statt Pins", text: "Alle in der Crew wählen eine Figur und erscheinen als diese, statt als schlichter Standort-Pin." },
       { icon: "lock", title: "Nur dein eigener Standort", text: "Du siehst dich selbst und deine Entfernung zu einer Quest. Niemand sonst sieht, wo du bist." },
       { icon: "star", title: "Punkte für die ganze Crew", text: "Jede erledigte Quest bringt Punkte. Wie sie aussehen, bestimmt deine Crew: Sterne, Münzen, Kronen und mehr." },
@@ -44,7 +44,7 @@ export const de: Dictionary = {
   faq: {
     title: "Fragen",
     items: [
-      { q: "Kann meine Crew sehen, wo ich bin?", a: "Nein. Dein genauer Standort wird nur auf deinem Handy genutzt, um deine eigene Position und die Entfernung zu einer Quest zu zeigen. Er wird nie hochgeladen und nie mit der Crew geteilt. Für das Wetter auf der Karte wird nur ein grobes Gebiet (etwa 11 km) an Open-Meteo gesendet." },
+      { q: "Kann meine Crew sehen, wo ich bin?", a: "Nein. Dein genauer Standort wird nur auf deinem Handy genutzt, um deine eigene Position und die Entfernung zu einer Quest zu zeigen, und während einer Navigation, die du startest. Er wird nie hochgeladen und nie mit der Crew geteilt. Wenn du eine Navigation startest, geht die Routenanfrage (Start- und Zielpunkt) an Apple Karten." },
       { q: "Wie wird eine Quest abgeschlossen?", a: "Du markierst sie als erledigt und die Person, die sie vergeben hat, sagt danke. Deine Bewegungen werden nicht verfolgt." },
       { q: "Brauche ich ein Konto?", a: "Du meldest dich mit Apple an. Dein Apple-Passwort sehen wir nie, und deine E-Mail-Adresse kannst du verbergen." },
       { q: "Gibt es Werbung oder Tracking?", a: "Keine Werbung, kein Tracking, keine Analyse-SDKs." },
@@ -86,10 +86,7 @@ export const de: Dictionary = {
         "Diese Daten werden bei Supabase in einem Rechenzentrum in der Europäischen Union gespeichert.",
       ] },
       { title: "Dein Standort", paragraphs: ["Der genaue Standort deines Geräts wird nur auf deinem Gerät verwendet, um deine eigene Position auf der Karte und die Entfernung zu einer Quest zu zeigen. Er wird nie auf unsere Server hochgeladen und nie mit anderen geteilt. Die mit einer Quest gespeicherten Koordinaten gehören zu dem Ort, den die vergebende Person auf der Karte gewählt hat, nicht zur Live-Position von irgendjemandem."] },
-      { title: "Wetter auf der Karte", paragraphs: [
-        "Um das aktuelle Wetter auf der Karte zu zeigen (Regen, Schnee, Nebel und so weiter), sendet die App ein ungefähres Gebiet an Open-Meteo (open-meteo.com): deine Koordinaten auf eine Dezimalstelle gerundet, also ein Quadrat von etwa 11 km Seitenlänge. Dein genauer Standort wird nie gesendet. Open-Meteo braucht kein Konto, es wird keine Kennung von dir angehängt, und wir speichern weder das Gebiet noch das Wetter. Wie jeder Webdienst kann Open-Meteo deine IP-Adresse sehen, wenn dein Handy ihn aufruft.",
-        "Wetterdaten von Open-Meteo.com, lizenziert unter CC BY 4.0.",
-      ] },
+      { title: "Navigation und Routen", paragraphs: ["Wenn du in der App eine Navigation startest, fragt sie Apple Karten (MapKit) nach einer Route: Die Routenanfrage (Start- und Zielpunkt) geht an Apple. Dein Live-Standort wird nur auf deinem Gerät für Route, Entfernung und Ankunftsprüfung genutzt; er wird nie an unsere Server gesendet oder deiner Crew angezeigt. Solange eine von dir gestartete Navigation läuft, nutzt die App deinen Standort auch im Hintergrund (iOS zeigt seine Standortanzeige), damit Route und Live-Aktivität aktuell bleiben; das endet, wenn du ankommst, auf Beenden tippst oder die Quest endet. Die Apple-Watch-App bekommt deine Quests vom iPhone und nutzt ihren eigenen Standort nur auf der Uhr."] },
       { title: "Kartenkacheln", paragraphs: ["Die Karte selbst (Kacheln, Schriften und Icons) wird von OpenFreeMap (openfreemap.org) geladen, auf Basis von OpenStreetMap-Daten. Dein Handy fragt bei OpenFreeMap die Kacheln für den Bereich an, den du ansiehst; der Kachel-Host sieht also deine IP-Adresse und die angefragten Kacheln. Diese Informationen erhalten wir nicht, und aus deinem Konto wird nichts gesendet."] },
       { title: "Ortssuche", paragraphs: ["Wenn du beim Vergeben einer Quest nach einem Ort suchst, nutzt die App Apple Karten: Dein Suchtext und der Kartenausschnitt, den du ansiehst, werden an Apple gesendet, um passende Orte zu finden. Deine Suchen speichern wir nicht."] },
       { title: "Käufe", paragraphs: ["Crewquest Pro wird von Apple abgerechnet. Wir nutzen RevenueCat (revenuecat.com), um Käufe zu prüfen und Pro für deine Crew freizuschalten. RevenueCat erhält deine Konto-Kennung als App-User-ID sowie Kaufinformationen von Apple wie Produkt, Daten und Status. Deine Zahlungsdaten erhält es nicht."] },
@@ -129,7 +126,7 @@ export const de: Dictionary = {
       { q: "Wie kündige ich Pro?", a: "Tippe in den iOS-Einstellungen auf deinen Namen, dann auf Abonnements, dann auf Crewquest Pro und wähl „Kündigen“. Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv." },
       { q: "Wie lösche ich mein Konto?", a: "Öffne in der App die Einstellungen und tippe auf „Konto löschen“. Dein Profil, deine Mitgliedschaften, Quests und die von dir gesendeten Meldungen werden entfernt. Du kannst auch eine E-Mail an {email} schreiben." },
       { q: "Wie funktionieren Einladungscodes?", a: "Jede Crew hat einen Einladungscode wie ABCD-123 und einen Link. Öffne den Link oder gib den Code in der App ein, um beizutreten. Öffnet der Link die App nicht, installiere zuerst Crewquest und tippe dann noch einmal auf den Link." },
-      { q: "Wer kann meinen Standort sehen?", a: "Niemand. Dein genauer Standort bleibt auf deinem Gerät. Nur ein grobes Gebiet (etwa 11 km) wird für das Wetter an Open-Meteo gesendet, und die Kartenkacheln kommen von OpenFreeMap, das deine IP-Adresse sehen kann." },
+      { q: "Wer kann meinen Standort sehen?", a: "Niemand. Dein genauer Standort bleibt auf deinem Gerät und wird nie an unsere Server oder deine Crew gesendet. Routenanfragen (Start- und Zielpunkt) gehen an Apple Karten, wenn du eine Navigation startest, und die Kartenkacheln kommen von OpenFreeMap, das deine IP-Adresse sehen kann." },
       { q: "Ich habe meine Crew nach dem Handywechsel verloren.", a: "Melde dich mit demselben Apple-Konto an, dann sind deine Crews wieder da." },
     ],
   },

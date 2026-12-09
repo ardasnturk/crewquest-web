@@ -28,7 +28,7 @@ export const es: Dictionary = {
   features: {
     title: "Hecho para parecer un juego",
     items: [
-      { icon: "map", title: "Un mapa que sigue el día", text: "Luz de la mañana, resplandor del atardecer, lluvia: el mapa cambia con la hora del día y el tiempo de donde estás." },
+      { icon: "map", title: "Un mapa que sigue el día", text: "Luz de la mañana, resplandor del atardecer: el mapa cambia con la hora del día de donde estás. Toca ¡Vamos! en una misión y te guía hasta allí." },
       { icon: "character", title: "Personajes, no chinchetas", text: "Cada miembro del grupo elige un personaje y aparece como él, en lugar de una simple chincheta de ubicación." },
       { icon: "lock", title: "Solo tu propia ubicación", text: "Te ves a ti y tu distancia a una misión. Nadie más ve dónde estás." },
       { icon: "star", title: "Puntos para todo el grupo", text: "Cada misión terminada suma puntos. Tu grupo elige su aspecto: estrellas, monedas, coronas y más." },
@@ -44,7 +44,7 @@ export const es: Dictionary = {
   faq: {
     title: "Preguntas",
     items: [
-      { q: "¿Mi grupo puede ver dónde estoy?", a: "No. Tu ubicación exacta se usa solo en tu teléfono para mostrar tu posición y la distancia a una misión. Nunca se sube ni se comparte con el grupo. Para el tiempo en el mapa, solo se envía a Open-Meteo una zona aproximada (unos 11 km)." },
+      { q: "¿Mi grupo puede ver dónde estoy?", a: "No. Tu ubicación exacta se usa solo en tu teléfono para mostrar tu posición y la distancia a una misión, y durante una navegación que inicias. Nunca se sube ni se comparte con el grupo. Cuando inicias una navegación, la solicitud de ruta (punto de inicio y de destino) va a Apple Maps." },
       { q: "¿Cómo se cumple una misión?", a: "Tú la marcas como hecha y quien la dio te da las gracias. No se rastrean tus movimientos." },
       { q: "¿Necesito una cuenta?", a: "Inicias sesión con Apple. Nunca vemos tu contraseña de Apple y puedes ocultar tu correo electrónico." },
       { q: "¿Hay publicidad o rastreo?", a: "Sin anuncios, sin rastreo y sin SDK de analítica." },
@@ -86,10 +86,7 @@ export const es: Dictionary = {
         "Estos datos se almacenan en Supabase, en un centro de datos de la Unión Europea.",
       ] },
       { title: "Tu ubicación", paragraphs: ["La ubicación exacta de tu dispositivo se usa solo en tu dispositivo, para mostrar tu propia posición en el mapa y tu distancia a una misión. Nunca se sube a nuestros servidores ni se comparte con otras personas. Las coordenadas guardadas con una misión son las del lugar que eligió en el mapa quien la da, no la posición en directo de nadie."] },
-      { title: "El tiempo en el mapa", paragraphs: [
-        "Para mostrar el tiempo actual en el mapa (lluvia, nieve, niebla, etc.), la app envía una zona aproximada a Open-Meteo (open-meteo.com): tus coordenadas redondeadas a un decimal, un cuadrado de unos 11 km de lado. Tu ubicación exacta nunca se envía. Open-Meteo no requiere cuenta, no se adjunta ningún identificador tuyo y nosotros no guardamos ni la zona ni el tiempo. Como cualquier servicio web, Open-Meteo puede ver tu dirección IP cuando tu teléfono lo contacta.",
-        "Datos meteorológicos de Open-Meteo.com, con licencia CC BY 4.0.",
-      ] },
+      { title: "Navegación y rutas", paragraphs: ["Cuando inicias una navegación en la app, esta pide una ruta a Apple Maps (MapKit): la solicitud de ruta (punto de inicio y de destino) va a Apple. Tu ubicación en directo se usa solo en tu dispositivo para la ruta, la distancia y la comprobación de llegada; nunca se envía a nuestros servidores ni se muestra a tu grupo. Mientras una navegación que iniciaste está en marcha, la app sigue usando tu ubicación en segundo plano (iOS muestra su indicador de ubicación) para mantener al día la ruta y la Actividad en directo; se detiene cuando llegas, tocas Terminar o la misión termina. La app del Apple Watch recibe tus misiones desde el iPhone y usa su propia ubicación solo en el reloj."] },
       { title: "Teselas del mapa", paragraphs: ["El mapa en sí (teselas, tipografías e iconos) se carga desde OpenFreeMap (openfreemap.org), basado en datos de OpenStreetMap. Tu teléfono pide a OpenFreeMap las teselas de la zona que estás viendo, así que el servidor de teselas ve tu dirección IP y las teselas solicitadas. Nosotros no recibimos esa información y no se envía nada de tu cuenta."] },
       { title: "Búsqueda de lugares", paragraphs: ["Cuando buscas un lugar al dar una misión, la app usa Apple Mapas: tu texto de búsqueda y la zona del mapa que estás viendo se envían a Apple para encontrar lugares que coincidan. No guardamos tus búsquedas."] },
       { title: "Compras", paragraphs: ["Crewquest Pro lo cobra Apple. Usamos RevenueCat (revenuecat.com) para comprobar las compras y desbloquear Pro para tu grupo. RevenueCat recibe el identificador de tu cuenta como ID de usuario de la app, junto con información de compra de Apple como el producto, las fechas y el estado. No recibe tus datos de pago."] },
@@ -129,7 +126,7 @@ export const es: Dictionary = {
       { q: "¿Cómo cancelo Pro?", a: "En los Ajustes de iOS, toca tu nombre, luego Suscripciones, luego Crewquest Pro y elige Cancelar. Pro sigue activo hasta el final del periodo pagado." },
       { q: "¿Cómo elimino mi cuenta?", a: "En la app, abre Ajustes y toca Eliminar cuenta. Se borran tu perfil, tus pertenencias, tus misiones y los avisos que hiciste. También puedes escribir a {email}." },
       { q: "¿Cómo funcionan los códigos de invitación?", a: "Cada grupo tiene un código de invitación con este aspecto, ABCD-123, y un enlace. Abre el enlace o introduce el código en la app para unirte. Si al tocar el enlace no se abre la app, instala primero Crewquest y vuelve a tocarlo." },
-      { q: "¿Quién puede ver mi ubicación?", a: "Nadie. Tu ubicación exacta se queda en tu dispositivo. Solo se envía una zona aproximada (unos 11 km) a Open-Meteo para el tiempo, y las teselas del mapa vienen de OpenFreeMap, que puede ver tu dirección IP." },
+      { q: "¿Quién puede ver mi ubicación?", a: "Nadie. Tu ubicación exacta se queda en tu dispositivo y nunca se envía a nuestros servidores ni a tu grupo. Las solicitudes de ruta (inicio y destino) van a Apple Maps cuando inicias una navegación, y las teselas del mapa vienen de OpenFreeMap, que puede ver tu dirección IP." },
       { q: "Perdí mi grupo al cambiar de teléfono.", a: "Inicia sesión con la misma cuenta de Apple y tus grupos vuelven." },
     ],
   },

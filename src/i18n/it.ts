@@ -28,7 +28,7 @@ export const it: Dictionary = {
   features: {
     title: "Fatta per sembrare un gioco",
     items: [
-      { icon: "map", title: "Una mappa che segue la giornata", text: "Luce del mattino, bagliore della sera, pioggia: la mappa cambia con l’ora del giorno e il meteo di dove ti trovi." },
+      { icon: "map", title: "Una mappa che segue la giornata", text: "Luce del mattino, bagliore della sera: la mappa cambia con l’ora del giorno di dove ti trovi. Tocca Si parte su una missione e ti guida fin lì." },
       { icon: "character", title: "Personaggi, non segnaposto", text: "Ognuno nella squadra sceglie un personaggio e appare come lui, invece di un semplice segnaposto di posizione." },
       { icon: "lock", title: "Solo la tua posizione", text: "Vedi te stesso e la tua distanza da una missione. Nessun altro vede dove sei." },
       { icon: "star", title: "Punti per tutta la squadra", text: "Ogni missione finita porta punti. La squadra sceglie che aspetto hanno: stelle, monete, corone e altro." },
@@ -44,7 +44,7 @@ export const it: Dictionary = {
   faq: {
     title: "Domande",
     items: [
-      { q: "La mia squadra può vedere dove sono?", a: "No. La tua posizione precisa viene usata solo sul tuo telefono, per mostrare dove sei e la distanza da una missione. Non viene mai caricata né condivisa con la squadra. Per il meteo sulla mappa viene inviata a Open-Meteo solo un’area approssimativa (circa 11 km)." },
+      { q: "La mia squadra può vedere dove sono?", a: "No. La tua posizione precisa viene usata solo sul tuo telefono, per mostrare dove sei e la distanza da una missione, e durante una navigazione che avvii. Non viene mai caricata né condivisa con la squadra. Quando avvii una navigazione, la richiesta di percorso (punto di partenza e di arrivo) va ad Apple Mappe." },
       { q: "Come si completa una missione?", a: "La segni come fatta e chi l’ha data ti ringrazia. I tuoi spostamenti non vengono tracciati." },
       { q: "Serve un account?", a: "Accedi con Apple. Non vediamo mai la tua password Apple e puoi nascondere il tuo indirizzo e-mail." },
       { q: "Ci sono pubblicità o tracciamento?", a: "Niente pubblicità, niente tracciamento, nessun SDK di analisi." },
@@ -86,10 +86,7 @@ export const it: Dictionary = {
         "Questi dati sono conservati presso Supabase, in un data center nell’Unione Europea.",
       ] },
       { title: "La tua posizione", paragraphs: ["La posizione precisa del tuo dispositivo viene usata solo sul tuo dispositivo, per mostrare la tua posizione sulla mappa e la distanza da una missione. Non viene mai caricata sui nostri server né condivisa con altri. Le coordinate salvate con una missione sono quelle del luogo scelto sulla mappa da chi la dà, non la posizione in tempo reale di nessuno."] },
-      { title: "Meteo sulla mappa", paragraphs: [
-        "Per mostrare il meteo attuale sulla mappa (pioggia, neve, nebbia e così via), l’app invia un’area approssimativa a Open-Meteo (open-meteo.com): le tue coordinate arrotondate a una cifra decimale, un quadrato di circa 11 km di lato. La tua posizione precisa non viene mai inviata. Open-Meteo non richiede un account, non viene allegato nessun tuo identificativo e noi non conserviamo né l’area né il meteo. Come ogni servizio web, Open-Meteo può vedere il tuo indirizzo IP quando il telefono lo contatta.",
-        "Dati meteo di Open-Meteo.com, con licenza CC BY 4.0.",
-      ] },
+      { title: "Navigazione e percorsi", paragraphs: ["Quando avvii una navigazione nell’app, questa chiede un percorso ad Apple Mappe (MapKit): la richiesta di percorso (punto di partenza e di arrivo) va ad Apple. La tua posizione in tempo reale viene usata solo sul tuo dispositivo per il percorso, la distanza e il controllo dell’arrivo; non viene mai inviata ai nostri server né mostrata alla tua squadra. Finché è in corso una navigazione che hai avviato, l’app usa la tua posizione anche in background (iOS mostra il suo indicatore di posizione) per tenere aggiornati percorso e Attività Live; si ferma quando arrivi, tocchi Fine o la missione termina. L’app per Apple Watch riceve le tue missioni dall’iPhone e usa la propria posizione solo sull’orologio."] },
       { title: "Tessere della mappa", paragraphs: ["La mappa stessa (tessere, caratteri e icone) viene caricata da OpenFreeMap (openfreemap.org), basata su dati OpenStreetMap. Il tuo telefono chiede a OpenFreeMap le tessere dell’area che stai guardando, quindi il server delle tessere vede il tuo indirizzo IP e le tessere richieste. Noi non riceviamo queste informazioni e non viene inviato nulla del tuo account."] },
       { title: "Ricerca di luoghi", paragraphs: ["Quando cerchi un luogo mentre dai una missione, l’app usa Mappe di Apple: il testo della ricerca e l’area della mappa che stai guardando vengono inviati ad Apple per trovare i luoghi corrispondenti. Non conserviamo le tue ricerche."] },
       { title: "Acquisti", paragraphs: ["Crewquest Pro è fatturato da Apple. Usiamo RevenueCat (revenuecat.com) per verificare gli acquisti e sbloccare Pro per la tua squadra. RevenueCat riceve l’identificativo del tuo account come ID utente dell’app, insieme alle informazioni di acquisto di Apple, come prodotto, date e stato. Non riceve i tuoi dati di pagamento."] },
@@ -129,7 +126,7 @@ export const it: Dictionary = {
       { q: "Come annullo Pro?", a: "Nelle Impostazioni di iOS tocca il tuo nome, poi Abbonamenti, poi Crewquest Pro e scegli Annulla. Pro resta attivo fino alla fine del periodo pagato." },
       { q: "Come elimino il mio account?", a: "Nell’app apri Impostazioni e tocca Elimina account. Vengono rimossi il tuo profilo, le appartenenze, le missioni e le segnalazioni che hai fatto. Puoi anche scrivere a {email}." },
       { q: "Come funzionano i codici d’invito?", a: "Ogni squadra ha un codice d’invito come ABCD-123 e un link. Apri il link o inserisci il codice nell’app per entrare. Se toccando il link l’app non si apre, installa prima Crewquest e tocca di nuovo il link." },
-      { q: "Chi può vedere la mia posizione?", a: "Nessuno. La tua posizione precisa resta sul tuo dispositivo. Solo un’area approssimativa (circa 11 km) viene inviata a Open-Meteo per il meteo, e le tessere della mappa arrivano da OpenFreeMap, che può vedere il tuo indirizzo IP." },
+      { q: "Chi può vedere la mia posizione?", a: "Nessuno. La tua posizione precisa resta sul tuo dispositivo e non viene mai inviata ai nostri server né alla tua squadra. Le richieste di percorso (partenza e arrivo) vanno ad Apple Mappe quando avvii una navigazione, e le tessere della mappa arrivano da OpenFreeMap, che può vedere il tuo indirizzo IP." },
       { q: "Ho perso la mia squadra cambiando telefono.", a: "Accedi con lo stesso ID Apple e le tue squadre tornano." },
     ],
   },

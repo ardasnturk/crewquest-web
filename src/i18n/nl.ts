@@ -28,7 +28,7 @@ export const nl: Dictionary = {
   features: {
     title: "Gemaakt om als een spel te voelen",
     items: [
-      { icon: "map", title: "Een kaart die de dag volgt", text: "Ochtendlicht, avondgloed, regen: de kaart verandert mee met het tijdstip en het weer waar je bent." },
+      { icon: "map", title: "Een kaart die de dag volgt", text: "Ochtendlicht, avondgloed: de kaart verandert mee met het tijdstip waar je bent. Tik op een quest op Op pad en de kaart brengt je erheen." },
       { icon: "character", title: "Personages, geen pins", text: "Iedereen in de crew kiest een personage en verschijnt daarmee, in plaats van als gewone locatiepin." },
       { icon: "lock", title: "Alleen je eigen locatie", text: "Jij ziet jezelf en je afstand tot een quest. Niemand anders ziet waar je bent." },
       { icon: "star", title: "Punten voor de hele crew", text: "Elke voltooide quest levert punten op. Je crew kiest hoe ze eruitzien: sterren, munten, kronen en meer." },
@@ -44,7 +44,7 @@ export const nl: Dictionary = {
   faq: {
     title: "Vragen",
     items: [
-      { q: "Kan mijn crew zien waar ik ben?", a: "Nee. Je exacte locatie wordt alleen op je telefoon gebruikt om je eigen positie en de afstand tot een quest te tonen. Ze wordt nooit geüpload en nooit met de crew gedeeld. Voor het weer op de kaart wordt alleen een grof gebied (ongeveer 11 km) naar Open-Meteo gestuurd." },
+      { q: "Kan mijn crew zien waar ik ben?", a: "Nee. Je exacte locatie wordt alleen op je telefoon gebruikt om je eigen positie en de afstand tot een quest te tonen, en tijdens een navigatie die je start. Ze wordt nooit geüpload en nooit met de crew gedeeld. Als je een navigatie start, gaat de routeaanvraag (begin- en eindpunt) naar Apple Kaarten." },
       { q: "Hoe wordt een quest voltooid?", a: "Jij markeert hem als klaar en degene die hem gaf zegt bedankt. Je bewegingen worden niet gevolgd." },
       { q: "Heb ik een account nodig?", a: "Je meldt je aan met Apple. We zien nooit je Apple-wachtwoord en je kunt je e-mailadres verbergen." },
       { q: "Is er reclame of tracking?", a: "Geen reclame, geen tracking, geen analyse-SDK’s." },
@@ -86,10 +86,7 @@ export const nl: Dictionary = {
         "Deze gegevens worden opgeslagen bij Supabase, in een datacenter in de Europese Unie.",
       ] },
       { title: "Je locatie", paragraphs: ["De exacte locatie van je toestel wordt alleen op je toestel gebruikt, om je eigen positie op de kaart en je afstand tot een quest te tonen. Ze wordt nooit naar onze servers geüpload en nooit met anderen gedeeld. De coördinaten die bij een quest horen, zijn van de plek die de gever op de kaart koos, niet van iemands live positie."] },
-      { title: "Weer op de kaart", paragraphs: [
-        "Om het huidige weer op de kaart te tonen (regen, sneeuw, mist enzovoort) stuurt de app een geschat gebied naar Open-Meteo (open-meteo.com): je coördinaten afgerond op één decimaal, een vierkant van ongeveer 11 km breed. Je exacte locatie wordt nooit verstuurd. Open-Meteo vraagt geen account, er wordt geen identificatie van jou meegestuurd en wij slaan het gebied en het weer niet op. Zoals elke webdienst kan Open-Meteo je IP-adres zien wanneer je telefoon contact maakt.",
-        "Weergegevens van Open-Meteo.com, onder licentie CC BY 4.0.",
-      ] },
+      { title: "Navigatie en routes", paragraphs: ["Als je in de app een navigatie start, vraagt de app Apple Kaarten (MapKit) om een route: de routeaanvraag (begin- en eindpunt) gaat naar Apple. Je live locatie wordt alleen op je toestel gebruikt voor de route, de afstand en de aankomstcontrole; ze wordt nooit naar onze servers gestuurd of aan je crew getoond. Zolang een navigatie die je zelf startte loopt, gebruikt de app je locatie ook op de achtergrond (iOS toont zijn locatie-indicator) zodat route en Live Activity actueel blijven; dat stopt als je aankomt, op Stop tikt of de quest eindigt. De Apple Watch-app krijgt je quests van je iPhone en gebruikt zijn eigen locatie alleen op het horloge."] },
       { title: "Kaarttegels", paragraphs: ["De kaart zelf (tegels, lettertypen en iconen) wordt geladen van OpenFreeMap (openfreemap.org), gebaseerd op OpenStreetMap-gegevens. Je telefoon vraagt OpenFreeMap om de tegels van het gebied dat je bekijkt, dus de tegelhost ziet je IP-adres en de gevraagde tegels. Wij ontvangen die informatie niet en er wordt niets uit je account verstuurd."] },
       { title: "Plaatsen zoeken", paragraphs: ["Als je een plek zoekt terwijl je een quest geeft, gebruikt de app Apple Kaarten: je zoektekst en het kaartgebied dat je bekijkt worden naar Apple gestuurd om passende plekken te vinden. We slaan je zoekopdrachten niet op."] },
       { title: "Aankopen", paragraphs: ["Crewquest Pro wordt door Apple in rekening gebracht. We gebruiken RevenueCat (revenuecat.com) om aankopen te controleren en Pro voor je crew vrij te geven. RevenueCat ontvangt je account-ID als app-gebruikers-ID, samen met aankoopinformatie van Apple zoals product, data en status. Je betaalgegevens ontvangt het niet."] },
@@ -129,7 +126,7 @@ export const nl: Dictionary = {
       { q: "Hoe zeg ik Pro op?", a: "Tik in de iOS-instellingen op je naam, dan op Abonnementen, dan op Crewquest Pro en kies Opzeggen. Pro blijft actief tot het einde van de betaalde periode." },
       { q: "Hoe verwijder ik mijn account?", a: "Open in de app Instellingen en tik op Account verwijderen. Je profiel, lidmaatschappen, quests en de meldingen die je deed worden verwijderd. Je kunt ook mailen naar {email}." },
       { q: "Hoe werken uitnodigingscodes?", a: "Elke crew heeft een uitnodigingscode zoals ABCD-123 en een link. Open de link of voer de code in de app in om mee te doen. Opent de link de app niet, installeer dan eerst Crewquest en tik daarna nogmaals op de link." },
-      { q: "Wie kan mijn locatie zien?", a: "Niemand. Je exacte locatie blijft op je toestel. Alleen een grof gebied (ongeveer 11 km) gaat voor het weer naar Open-Meteo, en de kaarttegels komen van OpenFreeMap, dat je IP-adres kan zien." },
+      { q: "Wie kan mijn locatie zien?", a: "Niemand. Je exacte locatie blijft op je toestel en gaat nooit naar onze servers of je crew. Routeaanvragen (begin- en eindpunt) gaan naar Apple Kaarten als je een navigatie start, en de kaarttegels komen van OpenFreeMap, dat je IP-adres kan zien." },
       { q: "Ik ben mijn crew kwijt na een nieuwe telefoon.", a: "Meld je aan met hetzelfde Apple-account en je crews zijn terug." },
     ],
   },

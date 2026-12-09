@@ -28,7 +28,7 @@ export const ptBR: Dictionary = {
   features: {
     title: "Feito para parecer um jogo",
     items: [
-      { icon: "map", title: "Um mapa que acompanha o dia", text: "Luz da manhã, brilho do fim de tarde, chuva: o mapa muda com a hora do dia e o clima de onde você está." },
+      { icon: "map", title: "Um mapa que acompanha o dia", text: "Luz da manhã, brilho do fim de tarde: o mapa muda com a hora do dia de onde você está. Toque em Partiu numa missão e ele leva você até lá." },
       { icon: "character", title: "Personagens, não alfinetes", text: "Cada pessoa da turma escolhe um personagem e aparece como ele, em vez de um simples alfinete de localização." },
       { icon: "lock", title: "Só a sua própria localização", text: "Você vê a si mesmo e a sua distância até uma missão. Ninguém mais vê onde você está." },
       { icon: "star", title: "Pontos para a turma toda", text: "Cada missão concluída rende pontos. A turma escolhe a aparência deles: estrelas, moedas, coroas e mais." },
@@ -44,7 +44,7 @@ export const ptBR: Dictionary = {
   faq: {
     title: "Perguntas",
     items: [
-      { q: "Minha turma consegue ver onde eu estou?", a: "Não. Sua localização precisa é usada só no seu celular, para mostrar sua posição e a distância até uma missão. Ela nunca é enviada nem compartilhada com a turma. Para o clima no mapa, só uma área aproximada (cerca de 11 km) é enviada ao Open-Meteo." },
+      { q: "Minha turma consegue ver onde eu estou?", a: "Não. Sua localização precisa é usada só no seu celular, para mostrar sua posição e a distância até uma missão, e durante uma navegação que você inicia. Ela nunca é enviada nem compartilhada com a turma. Quando você inicia uma navegação, o pedido de rota (ponto de partida e de chegada) vai para o Apple Maps." },
       { q: "Como uma missão é concluída?", a: "Você marca como feita e quem deu a missão agradece. Seus movimentos não são rastreados." },
       { q: "Preciso de uma conta?", a: "Você entra com a Apple. Nunca vemos sua senha da Apple, e você pode ocultar seu e-mail." },
       { q: "Tem anúncio ou rastreamento?", a: "Sem anúncios, sem rastreamento, sem SDKs de análise." },
@@ -86,10 +86,7 @@ export const ptBR: Dictionary = {
         "Esses dados ficam armazenados no Supabase, em um data center na União Europeia.",
       ] },
       { title: "Sua localização", paragraphs: ["A localização precisa do seu aparelho é usada apenas no seu aparelho, para mostrar sua própria posição no mapa e a distância até uma missão. Ela nunca é enviada aos nossos servidores nem compartilhada com outras pessoas. As coordenadas guardadas com uma missão são do lugar que quem a deu escolheu no mapa, não a posição em tempo real de ninguém."] },
-      { title: "Clima no mapa", paragraphs: [
-        "Para mostrar o clima atual no mapa (chuva, neve, neblina etc.), o app envia uma área aproximada ao Open-Meteo (open-meteo.com): suas coordenadas arredondadas para uma casa decimal, um quadrado de cerca de 11 km de lado. Sua localização precisa nunca é enviada. O Open-Meteo não exige conta, nenhum identificador seu é anexado e nós não guardamos a área nem o clima. Como qualquer serviço web, o Open-Meteo pode ver o seu endereço IP quando o celular se conecta a ele.",
-        "Dados de clima do Open-Meteo.com, licenciados sob CC BY 4.0.",
-      ] },
+      { title: "Navegação e rotas", paragraphs: ["Quando você inicia uma navegação no app, ele pede uma rota ao Apple Maps (MapKit): o pedido de rota (ponto de partida e de chegada) vai para a Apple. Sua localização ao vivo é usada só no seu aparelho, para a rota, a distância e a checagem de chegada; ela nunca é enviada aos nossos servidores nem mostrada à sua turma. Enquanto uma navegação iniciada por você está em andamento, o app continua usando sua localização em segundo plano (o iOS mostra o indicador de localização) para manter a rota e a Atividade ao Vivo atualizadas; isso termina quando você chega, toca em Concluir ou a missão acaba. O app do Apple Watch recebe suas missões do iPhone e usa a própria localização só no relógio."] },
       { title: "Blocos do mapa", paragraphs: ["O mapa em si (blocos, fontes e ícones) é carregado do OpenFreeMap (openfreemap.org), baseado em dados do OpenStreetMap. Seu celular pede ao OpenFreeMap os blocos da área que você está vendo, então o servidor de blocos vê seu endereço IP e os blocos solicitados. Nós não recebemos essa informação e nada da sua conta é enviado."] },
       { title: "Busca de lugares", paragraphs: ["Quando você busca um lugar ao dar uma missão, o app usa o Apple Mapas: seu texto de busca e a área do mapa que você está vendo são enviados à Apple para encontrar lugares correspondentes. Não guardamos suas buscas."] },
       { title: "Compras", paragraphs: ["O Crewquest Pro é cobrado pela Apple. Usamos o RevenueCat (revenuecat.com) para verificar compras e liberar o Pro para a sua turma. O RevenueCat recebe o identificador da sua conta como ID de usuário do app, junto com informações de compra da Apple, como produto, datas e status. Ele não recebe os seus dados de pagamento."] },
@@ -129,7 +126,7 @@ export const ptBR: Dictionary = {
       { q: "Como cancelo o Pro?", a: "Nos Ajustes do iOS, toque no seu nome, depois em Assinaturas, depois em Crewquest Pro e escolha Cancelar. O Pro continua ativo até o fim do período pago." },
       { q: "Como excluo minha conta?", a: "No app, abra Ajustes e toque em Excluir conta. Seu perfil, suas participações, suas missões e as denúncias que você fez são removidos. Você também pode escrever para {email}." },
       { q: "Como funcionam os códigos de convite?", a: "Cada turma tem um código de convite no formato ABCD-123 e um link. Abra o link ou digite o código no app para entrar. Se tocar no link não abrir o app, instale o Crewquest primeiro e toque no link de novo." },
-      { q: "Quem pode ver a minha localização?", a: "Ninguém. Sua localização precisa fica no seu aparelho. Só uma área aproximada (cerca de 11 km) é enviada ao Open-Meteo para o clima, e os blocos do mapa vêm do OpenFreeMap, que pode ver o seu endereço IP." },
+      { q: "Quem pode ver a minha localização?", a: "Ninguém. Sua localização precisa fica no seu aparelho e nunca é enviada aos nossos servidores nem à sua turma. Os pedidos de rota (partida e chegada) vão para o Apple Maps quando você inicia uma navegação, e os blocos do mapa vêm do OpenFreeMap, que pode ver o seu endereço IP." },
       { q: "Perdi minha turma ao trocar de celular.", a: "Entre com a mesma conta Apple e suas turmas voltam." },
     ],
   },
