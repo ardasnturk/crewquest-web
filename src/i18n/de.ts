@@ -74,7 +74,7 @@ export const de: Dictionary = {
   },
   legal: {
     back: "Zurück zur Startseite",
-    updated: "Zuletzt aktualisiert: 9. Dezember 2026",
+    updated: "Zuletzt aktualisiert: 10. Dezember 2026",
     privacyTitle: "Datenschutzerklärung",
     termsTitle: "Nutzungsbedingungen",
     privacyIntro: "Mit Crewquest gibst du den Menschen in deiner Crew kleine Quests aus dem echten Leben. Diese Erklärung beschreibt, welche Daten die App verarbeitet und warum. Fragen: {email}.",

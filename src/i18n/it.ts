@@ -74,7 +74,7 @@ export const it: Dictionary = {
   },
   legal: {
     back: "Torna alla home",
-    updated: "Ultimo aggiornamento: 9 dicembre 2026",
+    updated: "Ultimo aggiornamento: 10 dicembre 2026",
     privacyTitle: "Informativa sulla privacy",
     termsTitle: "Termini d’uso",
     privacyIntro: "Crewquest ti permette di dare piccole missioni reali alle persone della tua squadra. Questa informativa spiega quali dati tratta l’app e perché. Domande: {email}.",

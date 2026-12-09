@@ -74,7 +74,7 @@ export const en: Dictionary = {
   },
   legal: {
     back: "Back to home",
-    updated: "Last updated: 9 December 2026",
+    updated: "Last updated: 10 December 2026",
     privacyTitle: "Privacy Policy",
     termsTitle: "Terms of Use",
     privacyIntro: "Crewquest lets you give small real-world quests to the people in your crew. This policy explains what data the app handles and why. Questions: {email}.",

@@ -74,7 +74,7 @@ export const ptBR: Dictionary = {
   },
   legal: {
     back: "Voltar ao início",
-    updated: "Última atualização: 9 de dezembro de 2026",
+    updated: "Última atualização: 10 de dezembro de 2026",
     privacyTitle: "Política de Privacidade",
     termsTitle: "Termos de Uso",
     privacyIntro: "O Crewquest permite que você dê pequenas missões reais às pessoas da sua turma. Esta política explica quais dados o app trata e por quê. Dúvidas: {email}.",

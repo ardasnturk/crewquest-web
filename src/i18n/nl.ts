@@ -74,7 +74,7 @@ export const nl: Dictionary = {
   },
   legal: {
     back: "Terug naar home",
-    updated: "Laatst bijgewerkt: 9 december 2026",
+    updated: "Laatst bijgewerkt: 10 december 2026",
     privacyTitle: "Privacybeleid",
     termsTitle: "Gebruiksvoorwaarden",
     privacyIntro: "Met Crewquest geef je kleine quests uit het echte leven aan de mensen in je crew. Dit beleid legt uit welke gegevens de app verwerkt en waarom. Vragen: {email}.",

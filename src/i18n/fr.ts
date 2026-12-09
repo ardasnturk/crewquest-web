@@ -74,7 +74,7 @@ export const fr: Dictionary = {
   },
   legal: {
     back: "Retour à l’accueil",
-    updated: "Dernière mise à jour : 9 décembre 2026",
+    updated: "Dernière mise à jour : 10 décembre 2026",
     privacyTitle: "Politique de confidentialité",
     termsTitle: "Conditions d’utilisation",
     privacyIntro: "Crewquest te permet de donner de petites quêtes bien réelles aux personnes de ta bande. Cette politique explique quelles données l’app traite et pourquoi. Questions : {email}.",

@@ -74,7 +74,7 @@ export const tr: Dictionary = {
   },
   legal: {
     back: "Ana sayfaya dön",
-    updated: "Son güncelleme: 9 Aralık 2026",
+    updated: "Son güncelleme: 10 Aralık 2026",
     privacyTitle: "Gizlilik Politikası",
     termsTitle: "Kullanım Koşulları",
     privacyIntro: "Crewquest, ekibindeki kişilere gerçek hayattan küçük görevler vermeni sağlar. Bu politika, uygulamanın hangi verileri neden işlediğini açıklar. Sorular için: {email}.",
