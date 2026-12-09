@@ -74,7 +74,7 @@ export const zhHans: Dictionary = {
   },
   legal: {
     back: "返回首页",
-    updated: "最后更新：2026 年 12 月 9 日",
+    updated: "最后更新：2026 年 12 月 10 日",
     privacyTitle: "隐私政策",
     termsTitle: "使用条款",
     privacyIntro: "Crewquest 让你可以给小队里的人发现实中的小任务。本政策说明应用会处理哪些数据，以及为什么处理。如有疑问：{email}。",

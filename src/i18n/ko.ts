@@ -74,7 +74,7 @@ export const ko: Dictionary = {
   },
   legal: {
     back: "홈으로 돌아가기",
-    updated: "최종 업데이트: 2026년 12월 9일",
+    updated: "최종 업데이트: 2026년 12월 10일",
     privacyTitle: "개인정보처리방침",
     termsTitle: "이용약관",
     privacyIntro: "Crewquest는 크루원에게 현실 속 작은 퀘스트를 줄 수 있는 앱이에요. 이 방침은 앱이 어떤 데이터를 왜 다루는지 설명해요. 문의: {email}",

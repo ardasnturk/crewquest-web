@@ -74,7 +74,7 @@ export const ja: Dictionary = {
   },
   legal: {
     back: "トップに戻る",
-    updated: "最終更新日：2026年12月9日",
+    updated: "最終更新日：2026年12月10日",
     privacyTitle: "プライバシーポリシー",
     termsTitle: "利用規約",
     privacyIntro: "Crewquestは、クルーの仲間に現実のちょっとしたクエストを出せるアプリです。このポリシーでは、アプリがどんなデータをなぜ扱うのかを説明します。お問い合わせ：{email}",
