@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 export const tr: Dictionary = {
   meta: {
     title: "Crewquest – Ekibine haritada görev ver",
-    description: "Arkadaşlar, ev arkadaşları, aileler ve takımlar haritada birbirine gerçek hayattan küçük görevler verir. Görevi tamamla, teşekkür et, birlikte puan kazan. Konumun asla paylaşılmaz.",
+    description: "Arkadaşlar, ev arkadaşları, aileler ve takımlar haritada birbirine gerçek hayattan küçük görevler verir. Görevi tamamla, teşekkür et, birlikte puan kazan. Konumun yalnızca sen açarsan ve yalnızca ekibinle paylaşılır.",
   },
   nav: { how: "Nasıl çalışır", features: "Özellikler", pro: "Pro", faq: "SSS", download: "İndir", language: "Dil", menu: "Menü", skip: "İçeriğe geç" },
   appStore: { small: "Şuradan indir:", large: "App Store", soon: "Yakında", soonSmall: "App Store" },
@@ -30,7 +30,7 @@ export const tr: Dictionary = {
     items: [
       { icon: "map", title: "Günü takip eden harita", text: "Sabah ışığı, akşam ışıltısı: harita bulunduğun yerdeki günün saatine göre değişir. Bir görevde Yola çık'a dokun, harita seni oraya götürsün." },
       { icon: "character", title: "İğne değil, karakter", text: "Ekipteki herkes bir karakter seçer ve haritada sıradan bir konum iğnesi yerine o karakterle görünür." },
-      { icon: "lock", title: "Sadece kendi konumun", text: "Kendini ve göreve olan uzaklığını görürsün. Başka kimse nerede olduğunu görmez." },
+      { icon: "lock", title: "Konumun, senin kararın", text: "Konum paylaşımı varsayılan olarak kapalıdır. Açarsan nerede olduğunu yalnızca ekibin görür; kapatırsan konumun silinir." },
       { icon: "star", title: "Tüm ekip için puan", text: "Biten her görev puan kazandırır. Puanın nasıl görüneceğini ekibin seçer: yıldız, jeton, taç ve daha fazlası." },
       { icon: "palette", title: "Senin ekibin, senin tarzın", text: "Ev arkadaşları, arkadaşlar, aile ya da takım: ekip türünü ve bir vurgu rengini seç, kendi görev kategorilerini kendi ikonlarıyla tasarla." },
       { icon: "pin", title: "Kendine görevler", text: "Sadece senin için bir yere hatırlatma iğnele: eve dönerken eczaneye uğramak gibi." },
@@ -44,7 +44,7 @@ export const tr: Dictionary = {
   faq: {
     title: "Sorular",
     items: [
-      { q: "Ekibim nerede olduğumu görebilir mi?", a: "Hayır. Hassas konumun yalnızca telefonunda, kendi yerini ve göreve olan uzaklığını göstermek için ve başlattığın bir yol tarifi sırasında kullanılır. Hiçbir zaman yüklenmez, ekiple paylaşılmaz. Yol tarifi başlattığında rota isteği (başlangıç ve bitiş noktası) Apple Haritalar'a gider." },
+      { q: "Ekibim nerede olduğumu görebilir mi?", a: "Yalnızca sen açarsan. Ekip konum paylaşımı varsayılan olarak kapalıdır. Ayarlar › Konumumu paylaş bölümünden konumunu bir ekiple uygulama açıkken ya da Canlı (arka planda da) paylaşabilirsin. Onu yalnızca o ekip görür, geçmiş tutulmaz ve Kapalı seçince hemen silinir. Bunun dışında konumun yalnızca telefonunda kullanılır. Bir yol tarifi başlattığında rota isteği (başlangıç ve bitiş noktası) Apple Haritalar'a gider." },
       { q: "Bir görev nasıl tamamlanır?", a: "Görevi yapıldı olarak işaretlersin, görevi veren kişi de teşekkür eder. Hareketlerin takip edilmez." },
       { q: "Hesap gerekli mi?", a: "Apple ile giriş yaparsın. Apple şifreni hiçbir zaman görmeyiz, e-posta adresini de gizleyebilirsin." },
       { q: "Reklam ya da takip var mı?", a: "Reklam yok, takip yok, analiz SDK'sı yok." },
@@ -85,15 +85,15 @@ export const tr: Dictionary = {
         "Ekibini çalıştırmak için şunları saklarız: görünen adın, seçtiğin karakter, üye olduğun ekipler ve oradaki rolün, her ekibin ayarları (ekip türü, vurgu rengi, puan simgesi ve ekibin oluşturduğu görev kategorileri), verdiğin ve aldığın görevler (başlık, mesaj, kategori ve görevi verenin seçtiği yerin adı, adresi ve koordinatları), puanların, bildirim (push) anahtarın, profil dilin ve uygulama içinde yaptığın şikâyetler ile engellemeler.",
         "Bu veriler, Avrupa Birliği'ndeki bir veri merkezinde Supabase ile saklanır.",
       ] },
-      { title: "Konumun", paragraphs: ["Cihazının hassas konumu yalnızca cihazında, haritada kendi yerini ve göreve olan uzaklığını göstermek için kullanılır. Sunucularımıza yüklenmez ve başkalarıyla paylaşılmaz. Bir görevle saklanan koordinatlar, görevi verenin haritada seçtiği yere aittir; kimsenin canlı konumuna değil."] },
-      { title: "Yol tarifi ve rotalar", paragraphs: ["Uygulamada bir yol tarifi başlattığında rota için Apple Haritalar'a (MapKit) sorulur: rota isteği (başlangıç ve bitiş noktası) Apple'a gider. Canlı konumun yalnızca cihazında, rota, mesafe ve varış kontrolü için kullanılır; sunucularımıza gönderilmez, ekibine gösterilmez. Başlattığın bir yol tarifi sürerken uygulama konumunu arka planda da kullanır (iOS konum göstergesini gösterir), böylece rota ve Canlı Etkinlik güncel kalır; vardığında, Bitir'e dokunduğunda ya da görev bittiğinde durur. Apple Watch uygulaması görevlerini iPhone'undan alır ve kendi konumunu yalnızca saatte kullanır."] },
+      { title: "Konumun", paragraphs: ["Cihazının kesin konumu, haritada kendi yerini ve bir göreve olan uzaklığını göstermek için cihazında kullanılır. Bir görevle saklanan koordinatlar, görevi verenin haritada seçtiği yere aittir; kimsenin anlık konumu değildir.", "Ekip konum paylaşımı isteğe bağlıdır ve varsayılan olarak kapalıdır. Bir ekip için “Konumumu paylaş”ı açarsan uygulama konumunu, doğruluğunu ve zamanını sunucularımıza gönderir. Onu yalnızca o ekibin güncel üyeleri görebilir; engellediğin ya da seni engelleyen kişiler göremez. “Uygulama açıkken” konumunu Crewquest ekrandayken gönderir; “Canlı” arka planda da yaklaşık her 500 metrede bir gönderir ve konum izninin “Her Zaman” olmasını gerektirir. Her ekip için yalnızca son konumunu tutarız, asla geçmiş tutmayız; 24 saatten eski konumlar otomatik olarak silinir. Paylaşımı kapatmak, ekipten ayrılmak ya da hesabını silmek konumunu hemen siler."] },
+      { title: "Yol tarifi ve rotalar", paragraphs: ["Uygulamada bir yol tarifi başlattığında rota için Apple Haritalar'a (MapKit) sorulur: rota isteği (başlangıç ve bitiş noktası) Apple'a gider. Canlı konumun yalnızca cihazında, rota, mesafe ve varış kontrolü için kullanılır; yol tarifi onu sunucularımıza göndermez. Ekibin konumunu yalnızca ekip konum paylaşımını açtıysan görür. Başlattığın bir yol tarifi sürerken uygulama konumunu arka planda da kullanır (iOS konum göstergesini gösterir), böylece rota ve Canlı Etkinlik güncel kalır; vardığında, Bitir'e dokunduğunda ya da görev bittiğinde durur. Apple Watch uygulaması görevlerini iPhone'undan alır ve kendi konumunu yalnızca saatte kullanır."] },
       { title: "Harita karoları", paragraphs: ["Haritanın kendisi (karolar, yazı tipleri ve ikonlar), OpenStreetMap verisine dayanan OpenFreeMap'ten (openfreemap.org) yüklenir. Telefonun baktığın bölgenin karolarını OpenFreeMap'ten ister; dolayısıyla karo sunucusu IP adresini ve istenen karoları görür. Bu bilgiyi biz almayız ve hesabından hiçbir şey gönderilmez."] },
       { title: "Yer arama", paragraphs: ["Görev verirken bir yer aradığında uygulama Apple Haritalar'ı kullanır: arama metnin ve baktığın harita bölgesi, eşleşen yerleri bulmak için Apple'a gönderilir. Aramalarını saklamayız."] },
       { title: "Satın alımlar", paragraphs: ["Crewquest Pro'nun ödemesini Apple alır. Satın alımları doğrulamak ve ekibin için Pro'yu açmak üzere RevenueCat'i (revenuecat.com) kullanırız. RevenueCat, uygulama kullanıcı kimliği olarak hesap tanımlayıcını ve Apple'dan gelen ürün, tarih ve durum gibi satın alma bilgilerini alır. Ödeme bilgilerini almaz."] },
       { title: "Reklam yok, takip yok", paragraphs: ["Crewquest'te reklam, uygulamalar ya da siteler arası takip ve analiz SDK'sı yoktur. Veri satmayız."] },
       { title: "Bildirimler", paragraphs: ["Bildirimlere izin verirsen, yeni görevleri ve teşekkürleri haber verebilmemiz için bildirim anahtarın saklanır. Bildirimleri iOS Ayarları'ndan kapatabilirsin."] },
       { title: "Verilerini silme", paragraphs: [
-        "Hesabını uygulamada Ayarlar, Hesabı sil bölümünden silebilirsin. Bu işlem profilini, ekip üyeliklerini, verdiğin ve aldığın görevleri, bildirim anahtarlarını ve yaptığın şikâyetleri siler. Boşalan ekipler de silinir. Hesabına bağlı adresten {email} adresine e-posta atarak da bunu bizden isteyebilirsin.",
+        "Hesabını uygulamada Ayarlar, Hesabı sil bölümünden silebilirsin. Bu işlem profilini, ekip üyeliklerini, verdiğin ve aldığın görevleri, bildirim anahtarlarını ve yaptığın şikâyetleri siler. Boşalan ekipler de silinir. Hesabına bağlı adresten {email} adresine e-posta atarak da bunu bizden isteyebilirsin. Bir ekiple paylaştığın konum da hesabınla birlikte silinir.",
         "Başkalarının senin ya da görevlerin hakkında yaptığı şikâyetler, kötüye kullanımla ilgilenmeye devam edebilmemiz için hesabınla hiçbir bağlantısı kalmadan durabilir. Apple ve RevenueCat'in tuttuğu satın alma kayıtları kendi saklama kurallarına tabidir.",
       ] },
       { title: "Yaş", paragraphs: ["Crewquest 13 yaşın altındaki çocuklara yönelik değildir. Kullanmak için en az 13 yaşında olmalısın."] },
@@ -126,7 +126,7 @@ export const tr: Dictionary = {
       { q: "Pro'yu nasıl iptal ederim?", a: "iOS Ayarlar'da adına, sonra Abonelikler'e, ardından Crewquest Pro'ya dokun ve İptal Et'i seç. Pro, ödediğin dönemin sonuna kadar aktif kalır." },
       { q: "Hesabımı nasıl silerim?", a: "Uygulamada Ayarlar'ı aç ve Hesabı sil'e dokun. Profilin, üyeliklerin, görevlerin ve yaptığın şikâyetler silinir. {email} adresine e-posta da atabilirsin." },
       { q: "Davet kodları nasıl çalışır?", a: "Her ekibin ABCD-123 gibi görünen bir davet kodu ve bir bağlantısı vardır. Katılmak için bağlantıyı aç ya da kodu uygulamaya gir. Bağlantıya dokununca uygulama açılmazsa önce Crewquest'i yükle, sonra bağlantıya tekrar dokun." },
-      { q: "Konumumu kim görebilir?", a: "Kimse. Hassas konumun cihazında kalır; sunucularımıza ya da ekibine gönderilmez. Yol tarifi başlattığında rota istekleri (başlangıç ve bitiş noktası) Apple Haritalar'a gider; harita karoları ise IP adresini görebilen OpenFreeMap'ten gelir." },
+      { q: "Konumumu kim görebilir?", a: "Yalnızca seçtiğin ekip, o da uygulamanın ayarlarında “Konumumu paylaş”ı açarsan. Varsayılan olarak kapalıdır, geçmiş tutulmaz ve kapatınca konumun hemen silinir. Bunun dışında kesin konumun cihazında kalır. Bir yol tarifi başlattığında rota istekleri (başlangıç ve bitiş noktası) Apple Haritalar'a gider; harita parçaları OpenFreeMap'ten gelir ve OpenFreeMap IP adresini görebilir." },
       { q: "Telefon değiştirince ekibimi kaybettim.", a: "Aynı Apple Hesabı ile giriş yap, ekiplerin geri gelir." },
     ],
   },

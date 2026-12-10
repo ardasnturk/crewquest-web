@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     title: "Crewquest – Give your crew quests on the map",
-    description: "Friends, roommates, family and teams give each other small real-world quests on a map. Complete them, say thanks, earn points together. Your location is never shared.",
+    description: "Friends, roommates, family and teams give each other small real-world quests on a map. Complete them, say thanks, earn points together. Your location is shared only with your crew, and only if you turn it on.",
   },
   nav: { how: "How it works", features: "Features", pro: "Pro", faq: "FAQ", download: "Download", language: "Language", menu: "Menu", skip: "Skip to content" },
   appStore: { small: "Download on the", large: "App Store", soon: "Coming soon", soonSmall: "App Store" },
@@ -30,7 +30,7 @@ export const en: Dictionary = {
     items: [
       { icon: "map", title: "A map that follows the day", text: "Morning light, evening glow: the map changes with the time of day where you are. Tap Let's go on a quest and it guides you there." },
       { icon: "character", title: "Characters, not pins", text: "Everyone in the crew picks a character and shows up as it, instead of a plain location pin." },
-      { icon: "lock", title: "Only your own location", text: "You see yourself and your distance to a quest. Nobody else sees where you are." },
+      { icon: "lock", title: "Your location, your choice", text: "Location sharing is off by default. Turn it on and only your crew sees where you are; turn it off and your position is deleted." },
       { icon: "star", title: "Points for the whole crew", text: "Every finished quest earns points. Your crew picks what they look like: stars, coins, crowns and more." },
       { icon: "palette", title: "Your crew, your style", text: "Roommates, friends, family or a team: pick your crew type, an accent colour and design your own quest categories with their own icons." },
       { icon: "pin", title: "Quests for yourself", text: "Pin a reminder to a place just for you, like a pharmacy stop on the way home." },
@@ -44,7 +44,7 @@ export const en: Dictionary = {
   faq: {
     title: "Questions",
     items: [
-      { q: "Can my crew see where I am?", a: "No. Your precise location is used only on your phone to show your own position and the distance to a quest, and during a navigation you start. It is never uploaded and never shared with the crew. When you start a navigation, the route request (start and end point) goes to Apple Maps." },
+      { q: "Can my crew see where I am?", a: "Only if you turn it on. Crew location sharing is off by default. Under Settings › Share my location you can share your position with one crew while the app is open, or Live (also in the background). Only that crew sees it, no history is kept, and Off deletes it at once. Otherwise your location is used only on your phone. When you start a navigation, the route request (start and end point) goes to Apple Maps." },
       { q: "How does a quest get completed?", a: "You mark it as done and the person who gave it says thanks. There is no tracking of your movements." },
       { q: "Do I need an account?", a: "You sign in with Apple. We never see your Apple password, and you can hide your email address." },
       { q: "Is there advertising or tracking?", a: "No ads, no tracking, no analytics SDKs." },
@@ -85,15 +85,15 @@ export const en: Dictionary = {
         "To run your crew we store: your display name, your chosen character, the crews you belong to and your role in them, each crew's settings (crew type, accent colour, points symbol and the quest categories the crew made), the quests you give and receive (title, message, category, and the name, address and coordinates of the place the giver picked), your points, your push notification token, your profile language, and the reports and blocks you make inside the app.",
         "This data is stored with Supabase in a data center in the European Union.",
       ] },
-      { title: "Your location", paragraphs: ["Your precise device location is used only on your device, to show your own position on the map and your distance to a quest. It is never uploaded to our servers and never shared with other people. The coordinates stored with a quest belong to the place the giver picked on the map, not to anyone's live position."] },
-      { title: "Navigation and routes", paragraphs: ["When you start a navigation in the app, it asks Apple Maps (MapKit) for a route: the route request (start and end point) goes to Apple. Your live location is used only on your device for the route, your distance and the arrival check; it is never sent to our servers or shown to your crew. While a navigation you started is running, the app keeps using your location in the background (iOS shows its location indicator) so the route and the Live Activity stay current; this stops when you arrive, tap Finish, or the quest ends. The Apple Watch app gets your quests from your iPhone and uses its own location only on the watch."] },
+      { title: "Your location", paragraphs: ["Your precise device location is used on your device to show your own position on the map and your distance to a quest. The coordinates stored with a quest belong to the place the giver picked on the map, not to anyone's live position.", "Crew location sharing is optional and off by default. If you turn on “Share my location” for a crew, the app sends your position, its accuracy and the time to our servers. Only the current members of that crew can see it, and not people you blocked or who blocked you. “While the app is open” sends it while Crewquest is on screen; “Live” also sends it in the background, about every 500 m, and needs location access set to Always. We keep only your latest position per crew, never a history, and delete positions older than 24 hours automatically. Turning sharing off, leaving the crew or deleting your account deletes it at once."] },
+      { title: "Navigation and routes", paragraphs: ["When you start a navigation in the app, it asks Apple Maps (MapKit) for a route: the route request (start and end point) goes to Apple. Your live location is used only on your device for the route, your distance and the arrival check; navigation does not send it to our servers. Your crew sees your position only if you turned on crew location sharing. While a navigation you started is running, the app keeps using your location in the background (iOS shows its location indicator) so the route and the Live Activity stay current; this stops when you arrive, tap Finish, or the quest ends. The Apple Watch app gets your quests from your iPhone and uses its own location only on the watch."] },
       { title: "Map tiles", paragraphs: ["The map itself (tiles, fonts and icons) is loaded from OpenFreeMap (openfreemap.org), built on OpenStreetMap data. Your phone asks OpenFreeMap for the tiles of the area you are viewing, so the tile host sees your IP address and the tiles requested. We do not receive that information, and nothing from your account is sent."] },
       { title: "Place search", paragraphs: ["When you search for a place while giving a quest, the app uses Apple Maps: your search text and the map area you are looking at are sent to Apple to find matching places. We do not store your searches."] },
       { title: "Purchases", paragraphs: ["Crewquest Pro is billed by Apple. We use RevenueCat (revenuecat.com) to check purchases and unlock Pro for your crew. RevenueCat receives your account identifier as the app user ID, together with purchase information from Apple such as the product, dates and status. It does not receive your payment details."] },
       { title: "No ads, no tracking", paragraphs: ["Crewquest contains no advertising, no tracking across apps or websites and no analytics SDKs. We do not sell data."] },
       { title: "Notifications", paragraphs: ["If you allow push notifications, your push token is stored so we can tell you about new quests and thank-yous. You can turn them off in iOS Settings."] },
       { title: "Deleting your data", paragraphs: [
-        "You can delete your account in the app under Settings, Delete account. This deletes your profile, your crew memberships, the quests you gave and received, your push tokens and the reports you filed. Crews left empty are deleted too. You can also email {email} from the address linked to your account and we will do it for you.",
+        "You can delete your account in the app under Settings, Delete account. This deletes your profile, your crew memberships, the quests you gave and received, your push tokens and the reports you filed. Crews left empty are deleted too. You can also email {email} from the address linked to your account and we will do it for you. A location you shared with a crew is deleted with your account.",
         "Reports other people filed about you or your quests may remain without any link to your account, so that we can keep handling abuse. Purchase records kept by Apple and RevenueCat follow their own retention rules.",
       ] },
       { title: "Age", paragraphs: ["Crewquest is not directed at children under 13. You must be at least 13 to use it."] },
@@ -126,7 +126,7 @@ export const en: Dictionary = {
       { q: "How do I cancel Pro?", a: "In iOS Settings, tap your name, then Subscriptions, then Crewquest Pro, and choose Cancel. Pro stays active until the end of the period you paid for." },
       { q: "How do I delete my account?", a: "In the app, open Settings and tap Delete account. Your profile, memberships, quests and reports you filed are removed. You can also email {email}." },
       { q: "How do invite codes work?", a: "Every crew has an invite code that looks like ABCD-123, plus a link. Open the link or enter the code in the app to join. If tapping a link does not open the app, install Crewquest first and tap the link again." },
-      { q: "Who can see my location?", a: "Nobody. Your precise location stays on your device and is never sent to our servers or your crew. Route requests (start and end point) go to Apple Maps when you start a navigation, and the map tiles come from OpenFreeMap, which can see your IP address." },
+      { q: "Who can see my location?", a: "Only the crew you choose, and only if you turn on “Share my location” in the app's settings. It is off by default, no history is kept, and turning it off deletes your position at once. Otherwise your precise location stays on your device. Route requests (start and end point) go to Apple Maps when you start a navigation, and the map tiles come from OpenFreeMap, which can see your IP address." },
       { q: "I lost my crew after changing phones.", a: "Sign in with the same Apple Account and your crews come back." },
     ],
   },
